@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102a44">
+  <title>小椭老师｜椭圆标准方程·错因诊断室</title>
+  <style>
+    :root{
+      --navy:#102a44;--navy-2:#173b5c;--ink:#172d40;--muted:#647585;
+      --paper:#f4eee4;--paper-2:#fcf9f2;--line:#ddd3c4;
+      --coral:#ee6a4b;--coral-2:#ff8b6c;--coral-soft:#ffebe3;
+      --teal:#118b83;--teal-2:#61d8cb;--teal-soft:#e7f6f1;
+      --gold:#f5c75c;--blue:#95b3ff;
+      --shadow:0 28px 65px rgba(20,42,63,.15);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC",system-ui,sans-serif;line-height:1.65;background:
+      radial-gradient(circle at 12% 0%,rgba(238,106,75,.10),transparent 28rem),
+      radial-gradient(circle at 95% 20%,rgba(17,139,131,.09),transparent 28rem),var(--paper);-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}button{color:inherit}
+    button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+    .page{max-width:1470px;margin:0 auto;padding:19px 28px 36px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(118deg,#0c233b,#163d61);
+      color:#fff;border-radius:24px;padding:14px 20px;box-shadow:0 17px 39px rgba(11,32,56,.23);position:relative;overflow:hidden}
+    .topbar::after{content:"";position:absolute;right:7%;top:-98px;width:450px;height:244px;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:rotate(-11deg)}
+    .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1;min-width:max-content}
+    .brand-mark{width:44px;height:31px;border-radius:50%;border:1.5px solid var(--teal-2);position:relative;color:var(--teal-2);display:grid;place-items:center;font:italic 700 15px/1 Georgia,serif;box-shadow:inset 0 0 13px rgba(97,216,203,.24)}
+    .brand-mark::after{content:"";position:absolute;width:5px;height:5px;background:var(--gold);border-radius:50%;left:8px;top:12px;box-shadow:21px 0 0 var(--gold)}
+    .brand strong{font-size:17px;letter-spacing:.05em;line-height:1.25;display:block}
+    .brand small{font-size:10px;letter-spacing:.19em;color:#b8d5e8;display:block;margin-top:1px}
+    .top-right{display:flex;gap:9px;align-items:center;position:relative;z-index:1;flex-wrap:wrap;justify-content:flex-end}
+    .chip{border:1px solid rgba(255,255,255,.22);color:#d4e5f0;border-radius:999px;padding:7px 12px;font-size:11px;letter-spacing:.06em;white-space:nowrap}
+    .btn-ghost{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+    .btn-ghost:hover{background:rgba(255,255,255,.17)}
+    .title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:27px 8px 18px}
+    .eyebrow{font-size:12px;font-weight:700;color:var(--teal);letter-spacing:.19em;display:flex;align-items:center;gap:9px}
+    .eyebrow::before{content:"";height:2px;width:29px;background:var(--teal)}
+    h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;line-height:1.1;letter-spacing:-.035em;font-size:clamp(35px,4vw,53px);margin:7px 0 0;font-weight:800}
+    h1 em{font-style:normal;color:var(--coral)}
+    .title-side{max-width:360px;color:#5c6f80;font-size:13px;line-height:1.7;padding:0 4px 3px}
+    .title-side b{color:var(--ink)}
+    .studio{display:grid;grid-template-columns:370px minmax(0,1fr);height:735px;max-height:calc(100vh - 195px);min-height:620px;border:1px solid var(--line);border-radius:29px;overflow:hidden;background:var(--paper-2);box-shadow:var(--shadow)}
+    .avatar-panel{position:relative;overflow:hidden;color:#fff;background:
+      radial-gradient(ellipse at 50% 36%,rgba(74,152,190,.36),transparent 45%),
+      linear-gradient(155deg,#0a1e34 0%,#123451 58%,#0c233c 100%);
+      display:flex;flex-direction:column;align-items:center;padding:21px 20px 18px}
+    .avatar-panel::before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;border:1px solid rgba(97,216,203,.10);left:-105px;top:55px}
+    .avatar-panel::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:1px dashed rgba(245,199,92,.12);left:-6px;top:120px}
+    .avatar-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:2}
+    .sub-label{font-size:10px;letter-spacing:.15em;color:#a9c9de}
+    .live-dot{display:inline-block;width:7px;height:7px;background:var(--teal-2);border-radius:50%;margin-right:5px;box-shadow:0 0 0 4px rgba(97,216,203,.13)}
+    .status-pill{font-size:11px;color:#d8edfb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:5px 10px;position:relative;z-index:2}
+    .avatar-stage{position:relative;z-index:1;display:grid;place-items:center;width:min(100%,360px);flex:1;min-height:0}
+    .avatar-svg{width:100%;height:100%;max-height:510px;overflow:visible}
+    .orbit{transform-origin:center;animation:orbit 24s linear infinite}
+    .orbit.rev{animation-duration:34s;animation-direction:reverse}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.4s infinite}
+    @keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.08)}}
+    .mouth-closed{transform-box:fill-box;transform-origin:center}
+    .mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
+    .speaking .mouth-closed{opacity:0}
+    .speaking .mouth-open{opacity:1;animation:talk .32s ease-in-out infinite alternate}
+    @keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.18)}}
+    .avatar-caption{text-align:center;position:relative;z-index:2;margin-top:2px}
+    .avatar-caption .name{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;font-weight:800;letter-spacing:.02em;line-height:1.2}
+    .avatar-caption .role{font-size:12px;color:#b8d3e6;margin-top:4px;letter-spacing:.06em}
+    .voice-row{display:flex;gap:8px;align-items:center;justify-content:center;position:relative;z-index:2;margin-top:12px;width:100%}
+    .voice-btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#e5f1f9;border-radius:999px;padding:8px 13px;font-size:12px;cursor:pointer;transition:.2s}
+    .voice-btn:hover{background:rgba(255,255,255,.16)}
+    .voice-btn[aria-pressed="false"]{opacity:.66}
+    .wave{display:flex;align-items:center;gap:3px;height:22px;margin-left:4px}
+    .wave i{display:block;width:3px;height:5px;background:#71e1d4;border-radius:2px;opacity:.45}
+    .speaking .wave i{animation:wave .48s ease-in-out infinite alternate;opacity:.95}
+    .wave i:nth-child(2){animation-delay:.11s}.wave i:nth-child(3){animation-delay:.22s}.wave i:nth-child(4){animation-delay:.07s}.wave i:nth-child(5){animation-delay:.17s}
+    @keyframes wave{to{height:19px}}
+    .avatar-disclaimer{font-size:10px;color:#8eafc5;margin-top:8px;text-align:center;position:relative;z-index:2;line-height:1.5}
+    .chat-panel{min-width:0;display:flex;flex-direction:column;padding:24px 27px 18px;background:
+      radial-gradient(circle at 100% 0%,rgba(238,106,75,.06),transparent 20rem),var(--paper-2)}
+    .chat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+    .chat-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:25px;margin:0 0 3px;line-height:1.3}
+    .chat-head p{font-size:12px;color:#7a8995;margin:0}
+    .reset-btn{border:1px solid #ddd4c5;background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;color:#5d7080;cursor:pointer;white-space:nowrap}
+    .reset-btn:hover{border-color:#dfa594;color:#a74932}
+    .topic-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+    .topic{position:relative;border:1px solid #e2d8c9;background:#fff;border-radius:14px;padding:9px 10px 8px;text-align:left;cursor:pointer;transition:.18s;min-width:0}
+    .topic:hover{border-color:#ddb4a6;transform:translateY(-1px)}
+    .topic.active{border-color:var(--coral);background:#fff7f3;box-shadow:0 4px 15px rgba(238,106,75,.11)}
+    .topic.done::after{content:"✓";position:absolute;right:8px;top:6px;color:var(--teal);font-size:11px;font-weight:800}
+    .topic .t-no{font:italic 700 10px/1 Georgia,serif;color:var(--coral);letter-spacing:.05em}
+    .topic strong{display:block;font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#243e53}
+    .topic small{display:block;font-size:10px;color:#86949e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chat-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#8b98a2;margin:0 1px 6px}
+    .chat-meta b{color:var(--teal);font-weight:700}
+    .chat-log{flex:1;min-height:0;overflow-y:auto;padding:4px 5px 7px 2px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth;scrollbar-color:#d8cabb transparent}
+    .chat-log::-webkit-scrollbar{width:7px}.chat-log::-webkit-scrollbar-thumb{background:#d9ccbc;border-radius:99px}
+    .msg{display:flex;flex-direction:column;max-width:88%;animation:pop .26s ease both}
+    @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .msg.bot{align-self:flex-start}
+    .msg.user{align-self:flex-end;align-items:flex-end}
+    .msg .who{font-size:10px;color:#8a98a2;letter-spacing:.06em;margin:0 8px 4px}
+    .bubble{padding:11px 14px;border-radius:17px 17px 17px 5px;font-size:14px;line-height:1.78;overflow-wrap:anywhere}
+    .bot .bubble{background:#eaf6f2;border:1px solid #cee7e0;color:#153d49}
+    .user .bubble{background:#143b5b;color:#f5fbff;border-radius:17px 17px 5px 17px;box-shadow:0 7px 16px rgba(16,42,68,.15)}
+    .bubble strong{color:inherit}
+    .bubble .math{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-size:1.15em;white-space:nowrap}
+    .bubble.correct{background:#dff5eb;border-color:#abdccb}
+    .bubble.gentle{background:#fff1d7;border-color:#edd29d;color:#6e521d}
+    .divider{align-self:stretch;display:flex;align-items:center;gap:10px;color:#9a8f80;font-size:10px;letter-spacing:.11em;margin:1px 0 0}
+    .divider::before,.divider::after{content:"";height:1px;background:#e5dbce;flex:1}
+    .bottom{flex:0 0 auto;padding-top:8px}
+    .suggestions{display:flex;flex-wrap:wrap;gap:7px;align-items:stretch;padding:9px 0 10px}
+    .suggest-btn{border:1px solid #dfd3c2;background:#fff;border-radius:999px;padding:7px 13px;font-size:12px;line-height:1.45;text-align:left;cursor:pointer;transition:.18s;color:#294154;max-width:100%;flex:0 1 auto}
+    .suggest-btn:hover{border-color:#e4927e;background:#fff8f4;transform:translateY(-1px)}
+    .suggest-btn.primary{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 6px 16px rgba(238,106,75,.19)}
+    .suggest-btn.primary:hover{background:#dd593c}
+    .suggest-btn.quiet{background:transparent;border-color:transparent;color:#7b8791;text-decoration:underline;text-underline-offset:3px}
+    .compose{display:flex;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+    .compose input{min-width:0;flex:1;border:1px solid #dcd1c1;border-radius:13px;background:#fff;padding:10px 13px;font-size:13px;color:var(--ink)}
+    .compose input::placeholder{color:#a29a8e}
+    .send-btn{border:0;border-radius:13px;background:var(--teal);color:#fff;padding:0 18px;font-weight:800;cursor:pointer;font-size:13px}
+    .send-btn:hover{background:#0e786f}
+    .tiny-note{font-size:10px;color:#9b958b;margin:6px 1px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tiny-note button{border:0;background:transparent;padding:0;text-decoration:underline;text-underline-offset:3px;color:#867c6e;cursor:pointer;font-size:10px}
+    footer.site{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#83909b;font-size:11px;margin:18px 8px 0}
+    dialog{border:1px solid var(--line);border-radius:24px;padding:0;max-width:min(92vw,475px);width:100%;background:var(--paper-2);color:var(--ink);box-shadow:0 30px 95px rgba(7,22,38,.33)}
+    dialog::backdrop{background:rgba(5,17,30,.56);backdrop-filter:blur(4px)}
+    .dialog-in{padding:24px 25px 22px}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .dialog-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;margin:0;line-height:1.3}
+    .close{width:35px;height:35px;border-radius:50%;border:0;background:#ebe2d4;font-size:19px;line-height:1;cursor:pointer}
+    .dialog-in h3{font-size:13px;color:var(--teal);letter-spacing:.06em;margin:18px 0 5px}
+    .dialog-in p,.dialog-in li{font-size:13px;color:#526576;line-height:1.78}
+    .dialog-in p{margin:0 0 8px}.dialog-in ul{margin:3px 0 9px;padding-left:19px}
+    .dialog-in .tiny{font-size:11px;color:#85929d;border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+    .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    @media(max-width:1040px){
+      .studio{grid-template-columns:300px minmax(0,1fr);height:760px;max-height:none}
+      .avatar-panel{padding-left:14px;padding-right:14px}
+      .title-side{display:none}
+      .topic-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:760px){
+      .page{padding:12px 13px 28px}
+      .topbar{border-radius:19px;padding:12px 13px;gap:8px}
+      .top-right .chip{display:none}
+      .top-right .btn-ghost{padding:7px 11px;font-size:12px}
+      .brand{gap:9px}
+      .brand-mark{width:38px;height:28px;flex:0 0 38px}
+      .brand strong{font-size:15px;white-space:nowrap}
+      .brand small{display:none}
+      .title-row{padding:22px 4px 13px}
+      h1{font-size:32px}
+      .studio{height:auto;min-height:0;grid-template-columns:1fr;border-radius:21px}
+      .avatar-panel{padding:15px 16px 12px;min-height:420px;max-height:560px}
+      .avatar-stage{width:min(100%,320px);max-height:340px;flex:0 1 auto}
+      .avatar-svg{max-height:345px}
+      .avatar-caption{display:none}
+      .avatar-top{padding:0 2px}
+      .voice-row{margin-top:4px}
+      .avatar-disclaimer{margin-top:5px}
+      .chat-panel{padding:17px 14px 14px;min-height:570px}
+      .chat-log{max-height:340px;min-height:250px}
+      .chat-head h2{font-size:22px}
+      .topic-map{gap:6px}
+      .bubble{font-size:13px}
+      .msg{max-width:94%}
+      footer.site{display:block}
+      footer.site span{display:block;margin-top:6px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    }
+    @media print{
+      body{background:#fff}.topbar{background:#fff;color:#000;border:1px solid #aaa;box-shadow:none}.top-right,.voice-row,.reset-btn,.compose,.suggestions,.bottom,.tiny-note{display:none!important}
+      .title-side,.avatar-disclaimer{color:#555}.brand small,.chip{color:#333}.brand-mark{color:#000;border-color:#333}
+      .studio{height:auto;max-height:none;box-shadow:none}.chat-log{overflow:visible;max-height:none}.chat-panel{min-height:600px}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">e</div>
+      <div><strong>小椭老师 · 错因诊断室</strong><small>XIAOE · ELLIPSE DIAGNOSTIC STUDIO</small></div>
+    </div>
+    <div class="top-right">
+      <span class="chip">人教A版 · 3.1.1 椭圆标准方程</span>
+      <span class="chip">离线分支对话型数字人</span>
+      <button class="btn-ghost" id="teacherOpen" type="button" aria-haspopup="dialog">教师说明</button>
+    </div>
+  </header>
+
+  <section class="title-row" aria-labelledby="pageTitle">
+    <div>
+      <div class="eyebrow">先抓错因，再补条件</div>
+      <h1 id="pageTitle">错误，也是理解的<em>入口</em>。</h1>
+    </div>
+    <div class="title-side"><b>小椭老师不是答题机器。</b>她只做四张预设的错因诊断卡：先选一个卡点，先说出你的判断，再看针对性的解释；不实时理解自然语言。最后怎么判，交给老师。</div>
+  </section>
+
+  <main class="studio">
+    <section class="avatar-panel" aria-label="教学数字人形象与语音控制">
+      <div class="avatar-top"><span class="sub-label"><span class="live-dot" aria-hidden="true"></span>虚拟教师在线</span><span class="status-pill" id="avatarStatus" aria-live="polite">等你选一张卡</span></div>
+      <div class="avatar-stage" id="avatarStage">
+        <svg class="avatar-svg" viewBox="0 0 440 520" role="img" aria-label="卡通数学教师小椭老师：深蓝色头发、圆框眼镜、暖橙色西装，被轨道的细线环绕。">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="38%" r="58%"><stop offset="0" stop-color="#5ca8ca" stop-opacity=".4"/><stop offset="1" stop-color="#123451" stop-opacity="0"/></radialGradient>
+            <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9274"/><stop offset="1" stop-color="#dd5c43"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3cd"/><stop offset="1" stop-color="#f7c4a3"/></linearGradient>
+            <radialGradient id="hair"><stop offset="0" stop-color="#344d68"/><stop offset="1" stop-color="#1a2d44"/></radialGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <ellipse cx="220" cy="240" rx="180" ry="195" fill="url(#glow)"/>
+          <!-- orbit rings -->
+          <g class="orbit" style="transform-origin:220px 238px">
+            <ellipse cx="220" cy="238" rx="193" ry="92" fill="none" stroke="#61d8cb" stroke-opacity=".28" stroke-width="1.3" transform="rotate(-19 220 238)"/>
+            <circle cx="403" cy="203" r="7" fill="#f5c75c"/>
+            <circle cx="403" cy="203" r="14" fill="none" stroke="#f5c75c" stroke-opacity=".28"/>
+          </g>
+          <g class="orbit rev" style="transform-origin:220px 238px">
+            <ellipse cx="220" cy="238" rx="171" ry="121" fill="none" stroke="#95b3ff" stroke-opacity=".20" stroke-width="1" stroke-dasharray="3 8" transform="rotate(29 220 238)"/>
+            <circle cx="224" cy="359" r="5" fill="#95b3ff" opacity=".9"/>
+          </g>
+          <!-- soft shadow -->
+          <ellipse cx="220" cy="475" rx="146" ry="27" fill="#061829" opacity=".47" filter="url(#soft)"/>
+          <!-- bun & back hair -->
+          <circle cx="220" cy="94" r="43" fill="#263d56"/>
+          <path d="M220 82 C181 54 133 89 144 139 C120 172 121 240 143 294 C163 343 196 353 220 350 C244 353 277 343 297 294 C319 240 320 172 296 139 C307 89 259 54 220 82Z" fill="url(#hair)"/>
+          <path d="M199 77 C210 98 230 98 241 77" fill="none" stroke="#48637e" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+          <!-- shoulders and blazer -->
+          <path d="M82 522 C80 433 124 376 178 358 L262 358 C316 376 360 433 358 522Z" fill="url(#suit)"/>
+          <path d="M174 359 L220 383 L266 359 L291 522 L149 522Z" fill="#fcf3e5"/>
+          <path d="M174 359 L199 406 L165 522 L130 522 L161 391Z" fill="#e7654b"/>
+          <path d="M266 359 L241 406 L275 522 L310 522 L279 391Z" fill="#df5a41"/>
+          <path d="M168 360 L149 522" stroke="#ffb097" stroke-width="2" stroke-opacity=".45"/>
+          <path d="M272 360 L291 522" stroke="#b84431" stroke-width="2" stroke-opacity=".4"/>
+          <circle cx="219" cy="457" r="7" fill="#f5c75c"/><circle cx="219" cy="457" r="2.4" fill="#fff5d0"/>
+          <!-- neck -->
+          <path d="M192 295 L248 295 L252 352 C237 370 204 370 188 352Z" fill="#f3bc9d"/>
+          <path d="M197 325 C206 337 234 337 243 325" fill="none" stroke="#e7a485" stroke-width="2" stroke-opacity=".62"/>
+          <!-- ears -->
+          <ellipse cx="135" cy="224" rx="17" ry="24" fill="#f7c5a5"/><ellipse cx="305" cy="224" rx="17" ry="24" fill="#f7c5a5"/>
+          <circle cx="133" cy="243" r="5" fill="#f5c75c"/><circle cx="307" cy="243" r="5" fill="#f5c75c"/>
+          <!-- face -->
+          <path d="M140 200 C140 126 174 104 220 104 C266 104 300 126 300 200 C300 267 268 319 220 321 C172 319 140 267 140 200Z" fill="url(#skin)"/>
+          <ellipse cx="169" cy="250" rx="23" ry="12" fill="#ff8d78" opacity=".17"/><ellipse cx="271" cy="250" rx="23" ry="12" fill="#ff8d78" opacity=".17"/>
+          <!-- fringe -->
+          <path d="M137 209 C130 138 170 88 226 94 C278 88 313 134 305 209 C294 178 273 158 244 145 C222 169 184 177 151 174 C146 187 141 197 137 209Z" fill="#2b425c"/>
+          <path d="M170 118 C190 105 212 101 230 104" fill="none" stroke="#627f9c" stroke-width="4" stroke-opacity=".4" stroke-linecap="round"/>
+          <path d="M278 140 C295 160 301 178 303 196" fill="none" stroke="#52718f" stroke-width="4" stroke-opacity=".45" stroke-linecap="round"/>
+          <!-- eyebrows -->
+          <path d="M167 181 C177 173 192 174 202 180" fill="none" stroke="#2c4056" stroke-width="4" stroke-linecap="round"/>
+          <path d="M238 180 C249 174 264 174 274 182" fill="none" stroke="#2c4056" stroke-width="4" stroke-linecap="round"/>
+          <!-- eyes -->
+          <g class="eye">
+            <ellipse cx="185" cy="212" rx="17" ry="12" fill="#fffaf4"/>
+            <circle cx="186" cy="213" r="9.5" fill="#44312d"/><circle cx="189" cy="209" r="3.3" fill="#fff"/><circle cx="182" cy="217" r="1.8" fill="#d89871"/>
+            <path d="M168 207 C176 198 193 197 202 205" fill="none" stroke="#263b50" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g class="eye" style="animation-delay:.1s">
+            <ellipse cx="255" cy="212" rx="17" ry="12" fill="#fffaf4"/>
+            <circle cx="254" cy="213" r="9.5" fill="#44312d"/><circle cx="257" cy="209" r="3.3" fill="#fff"/><circle cx="251" cy="217" r="1.8" fill="#d89871"/>
+            <path d="M238 205 C247 197 264 198 272 207" fill="none" stroke="#263b50" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- glasses -->
+          <g fill="none" stroke="#f3cd76" stroke-width="3.2" opacity=".92">
+            <rect x="157" y="191" width="61" height="48" rx="22"/>
+            <rect x="222" y="191" width="61" height="48" rx="22"/>
+            <path d="M218 211 C219 207 221 207 222 211"/><path d="M153 208 L137 214"/><path d="M287 208 L303 214"/>
+          </g>
+          <!-- nose -->
+          <path d="M220 226 C216 236 214 242 221 245" fill="none" stroke="#d69475" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- closed smile -->
+          <g class="mouth-closed">
+            <path d="M199 267 C208 280 232 280 242 267" fill="none" stroke="#a34a3d" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M202 269 C209 274 231 274 239 268" fill="none" stroke="#d78370" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g class="mouth-open">
+            <path d="M198 266 C204 278 236 278 243 266 C236 291 204 291 198 266Z" fill="#70392f"/>
+            <path d="M206 279 C215 276 227 276 236 280 C227 285 214 285 206 279Z" fill="#f29a8d"/>
+          </g>
+          <!-- small ellipse lapel pin -->
+          <ellipse cx="294" cy="407" rx="23" ry="14" fill="#102a44" stroke="#f5c75c" stroke-width="2"/>
+          <path d="M277 407 C284 396 304 396 311 407 C304 418 284 418 277 407Z" fill="none" stroke="#61d8cb" stroke-width="1.5"/>
+          <circle cx="294" cy="407" r="3.2" fill="#f5c75c"/>
+        </svg>
+      </div>
+      <div class="avatar-caption"><div class="name">小椭老师</div><div class="role">椭圆标准方程 · 错因诊断助教</div></div>
+      <div class="voice-row">
+        <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="true">语音讲解：开</button>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="avatar-disclaimer">AI辅助生成的虚拟形象与语音 · 仅用于教学演示</div>
+    </section>
+
+    <section class="chat-panel" aria-label="错因诊断对话">
+      <div class="chat-head">
+        <div><h2>今天，先抓一个错因。</h2><p>点“错因地图”选一个卡点，也可以直接点小椭给出的选项。</p></div>
+        <button class="reset-btn" id="resetChat" type="button">重新开始</button>
+      </div>
+      <div class="topic-map" role="group" aria-label="四个错因卡点">
+        <button class="topic" type="button" data-topic="definition"><span class="t-no">01 / DEFINE</span><strong>定义边界</strong><small>2a 与 2c 谁大？</small></button>
+        <button class="topic" type="button" data-topic="abc"><span class="t-no">02 / RELATE</span><strong>a、b、c</strong><small>谁是大斜边？</small></button>
+        <button class="topic" type="button" data-topic="focus"><span class="t-no">03 / LOCATE</span><strong>焦点位置</strong><small>看哪个分母？</small></button>
+        <button class="topic" type="button" data-topic="derive"><span class="t-no">04 / DERIVE</span><strong>根式化简</strong><small>为什么两次平方？</small></button>
+      </div>
+      <div class="chat-meta"><span>诊断进度：<b id="progressText">已走完 0 / 4 张</b></span><span id="modeLabel">自由问诊</span></div>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="小椭老师与你的对话"></div>
+      <div class="bottom">
+        <div class="suggestions" id="suggestions" aria-label="可选回答"></div>
+        <form class="compose" id="composeForm" autocomplete="off">
+          <label class="sr-only" for="studentInput">输入关键词，选择对应的错因卡</label>
+          <input id="studentInput" type="text" maxlength="60" placeholder="也可以输入关键词：定义 / a b c / 焦点 / 平方">
+          <button class="send-btn" type="submit">发送</button>
+        </form>
+        <div class="tiny-note"><span>离线分支对话型：只处理本课 4 类典型卡点；说不清时请老师接手。</span><button id="summaryBtn" type="button">请小椭收口</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>《教育人工智能》课程作业 · 教学数字人原型：小椭老师。数学内容对齐人教A版选择性必修第一册 3.1.1。</span>
+    <span>不连接大模型 · 不采集/保存学生数据 · 建议使用 Edge 或 Chrome 打开</span>
+  </footer>
+</div>
+
+<dialog id="teacherDialog" aria-labelledby="teacherTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><h2 id="teacherTitle">给老师的 2 分钟用法</h2><button class="close" id="teacherClose" type="button" aria-label="关闭教师说明">×</button></div>
+    <p><b>定位：</b>四张预设的错因诊断卡“小椭老师”。不是实时大模型，不替学生完整作答，不进行排名或学业评价。</p>
+    <h3>课堂出场时机</h3>
+    <p>例1学生独立完成后，教师投屏打开。学生先说自己的判断，再共同选择对应错因卡；页面先呈现一个问题，学生选答后按所选选项给出解释，教师追问“为什么”并请学生复述。</p>
+    <h3>建议流程（约 2 分钟）</h3>
+    <ul>
+      <li>学生说出自己的判断或卡点，教师选择一张对应的错因卡。</li>
+      <li>全班先判断，再请一名学生点击选项；页面给出解释后，教师追问“为什么”。</li>
+      <li>完成“定义边界”后，回到教材定义，圈出“平面内”“常数大于 |F₁F₂|”。</li>
+    </ul>
+    <h3>四个卡点</h3>
+    <p>01 定义边界：2a 与 2c 的三种大小关系。<br>02 a、b、c：a 最大，a² = b² + c²。<br>03 焦点位置：大分母决定 a² 的位置，焦点在长轴上。<br>04 根式化简：移项、平方、再平方；利用 a² − c² 引入 b²。</p>
+    <h3>边界与审核</h3>
+    <p>数字人只根据本页四张诊断卡的预设内容回应；输入关键词会跳到对应卡，超出范围会明确说“先请老师来定”。所有图形、公式与反馈已按本课内容核对；实际课堂中请教师根据学生回答作最终判断。</p>
+    <p class="tiny">语音使用浏览器内置的语音合成。若设备没有中文语音，页面文字仍可完整使用；可在左侧关闭语音。页面不使用后端、不保存任何对话记录。</p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var log=$("chatLog"), sug=$("suggestions");
+  var speechOK=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+  var voiceOn=speechOK, speaking=false;
+  var state={flow:null,step:0,phase:"home",completed:new Set(),answered:false};
+  var flows={
+    definition:{
+      label:"定义边界",
+      steps:[
+        {
+          q:"先用一个极端情况试试。若 <span class='math'>|MF₁| + |MF₂| = 2a</span>，且 <span class='math'>2a = |F₁F₂|</span>，点 M 的轨迹是什么？",
+          hint:"回忆绳子实验：两焦点距离为 2c。如果绳长 2a 恰好等于 2c，笔尖还能离开两焦点所在的直线吗？",
+          options:[
+            {text:"椭圆",ok:false,why:"差一步。若 2a = 2c，M 只能落在线段 F₁F₂ 上，距离之和仍等于 2c。轨迹已经不是椭圆，所以定义必须写 2a > 2c。"},
+            {text:"线段 F₁F₂",ok:true,why:"对。2a = 2c 时，只有线段 F₁F₂ 上的点满足距离之和为 2c。它是椭圆定义要排除的边界情形。"},
+            {text:"轨迹不存在",ok:false,why:"再想想：线段 F₁F₂ 上的任意一点 M，都有 MF₁ + MF₂ = F₁F₂ = 2c。因此轨迹是存在的，但它是线段，不是椭圆。"}
+          ]
+        },
+        {
+          q:"再让绳长变短：若 <span class='math'>2a < 2c</span>，点 M 的轨迹是什么？",
+          hint:"对平面内任意一点 M，由两点之间线段最短，|MF₁| + |MF₂| ≥ |F₁F₂| = 2c。",
+          options:[
+            {text:"更扁的椭圆",ok:false,why:"椭圆的距离之和至少是两焦点之间的距离 2c。2a < 2c 时，这个和不可能是 2a，所以轨迹不存在。"},
+            {text:"轨迹不存在",ok:true,why:"对。由 |MF₁| + |MF₂| ≥ |F₁F₂| = 2c，距离之和不可能小于 2c，所以找不到满足条件的点。"},
+            {text:"线段 F₁F₂",ok:false,why:"当 2a = 2c 时才是线段 F₁F₂。若 2a < 2c，连线段上的点也满足不了，所以轨迹不存在。"}
+          ]
+        },
+        {
+          q:"把定义说完整：平面内到两个定点距离之和等于常数的点，满足什么条件时轨迹是椭圆？",
+          hint:"看两个关键：两个定点要不同，常数要大于它们之间的距离。也就是 2a > 2c > 0。",
+          options:[
+            {text:"常数大于 0 就可以",ok:false,why:"只大于 0 还不够。常数等于两焦点距离时退化为线段，小于时轨迹不存在，所以要大于焦距 2c。"},
+            {text:"常数大于两个定点间的距离",ok:true,why:"对。设常数为 2a、两焦点距离为 2c，则必须 2a > 2c；两个定点不同，所以 c > 0。"},
+            {text:"常数等于两个定点间的距离",ok:false,why:"这时轨迹是线段 F₁F₂，不是椭圆。定义要求常数严格大于焦距。"}
+          ]
+        }
+      ]
+    },
+    abc:{
+      label:"a、b、c",
+      steps:[
+        {
+          q:"椭圆 <span class='math'>x²/25 + y²/9 = 1</span> 中，<span class='math'>a、b、c</span> 分别是多少？",
+          hint:"先看标准形式：a² 是 x² 下面的大分母 25，b² = 9。再用 a² = b² + c² 求 c²。",
+          options:[
+            {text:"a = 5，b = 3，c = 4",ok:true,why:"对。a² = 25，a = 5；b² = 9，b = 3；c² = a² − b² = 16，c = 4。"},
+            {text:"a = 5，b = 3，c = √34",ok:false,why:"你用了 c² = a² + b²。椭圆里 a 是“斜边”：a² = b² + c²，所以 c² = 25 − 9 = 16，c = 4。"},
+            {text:"a = 25，b = 9，c = 16",ok:false,why:"你把平方值当成了一次量。由 a² = 25 得 a = 5，由 b² = 9 得 b = 3；c² = 16，所以 c = 4。"}
+          ]
+        },
+        {
+          q:"在椭圆中，<span class='math'>a²、b²、c²</span> 的正确关系是哪一个？",
+          hint:"可以画一个直角三角形：斜边是 a，两条直角边是 b 和 c。",
+          options:[
+            {text:"c² = a² + b²",ok:false,why:"这是双曲线中的关系。椭圆里 c < a，所以 c² 不能等于 a² + b²。"},
+            {text:"a² = b² + c²",ok:true,why:"对。a 是长半轴，也是直角三角形的斜边；a² = b² + c²，等价于 b² = a² − c²。"},
+            {text:"b² = a² + c²",ok:false,why:"椭圆中 b < a，所以 b² 不可能等于 a² + c²。请把 a 记成“斜边”。"}
+          ]
+        },
+        {
+          q:"若 <span class='math'>a = 5</span>，<span class='math'>b = 4</span>，那么 <span class='math'>c</span> 是多少？",
+          hint:"先用 a² = b² + c² 得到 c² = 25 − 16。",
+          options:[
+            {text:"c = 3",ok:true,why:"对。c² = a² − b² = 25 − 16 = 9，且 c > 0，所以 c = 3。"},
+            {text:"c = √41",ok:false,why:"这里又把 a、b 当成两直角边相加了。a 是斜边，所以 c² = 25 − 16 = 9，c = 3。"},
+            {text:"c = 9",ok:false,why:"9 是 c²，不是 c。c² = 25 − 16 = 9，所以 c = 3。"}
+          ]
+        }
+      ]
+    },
+    focus:{
+      label:"焦点位置",
+      steps:[
+        {
+          q:"方程 <span class='math'>x²/16 + y²/25 = 1</span> 的椭圆，焦点在哪条轴上？",
+          hint:"比较分母：25 > 16，a² = 25。它在 y² 下面，所以长轴在 y 轴上。",
+          options:[
+            {text:"x 轴",ok:false,why:"不要只看 x² 写在前面。x² 下的分母是 16，比 y² 下的 25 小；大分母对应 a²，也就是长轴在 y 轴，焦点在 y 轴。"},
+            {text:"y 轴",ok:true,why:"对。25 > 16，a² = 25 在 y² 下面，长轴在 y 轴，焦点在 y 轴。"},
+            {text:"无法判断",ok:false,why:"可以判断。两个分母不等，分母大的那一项决定长轴方向：25 在 y² 下，所以焦点在 y 轴。"}
+          ]
+        },
+        {
+          q:"为什么焦点在 y 轴？下面哪种说法正确？",
+          hint:"焦点总在长轴上；a² 对应长半轴的平方，b² 对应短半轴的平方。",
+          options:[
+            {text:"因为 x² 总是写在前面",ok:false,why:"标准方程里 x²、y² 的书写顺序不能决定焦点位置。要看 a² 在哪个字母下面。"},
+            {text:"因为大分母对应 a²，a² 所在坐标轴就是长轴，焦点就在这条轴上",ok:true,why:"对。a² = 25 在 y² 下面，所以长轴为 y 轴，焦点在 y 轴。记成“大分母定焦点”。"},
+            {text:"因为 a 和 b 谁大都可以",ok:false,why:"椭圆规定 a > b > 0，所以大分母一定是 a²。这个不等式正是判断焦点位置的关键。"}
+          ]
+        },
+        {
+          q:"这个椭圆的焦点坐标是什么？",
+          hint:"由 y²/25 + x²/16 = 1 可知 a² = 25、b² = 16，所以 c² = 25 − 16。",
+          options:[
+            {text:"(0, ±3)",ok:true,why:"对。c² = a² − b² = 25 − 16 = 9，c = 3；焦点在 y 轴，所以是 (0, ±3)。"},
+            {text:"(±3, 0)",ok:false,why:"c = 3 算对了，但轴选错。a² = 25 在 y² 下面，焦点在 y 轴，所以是 (0, ±3)。"},
+            {text:"(±4, 0)",ok:false,why:"4 是 b，不是 c；而且焦点在 y 轴。c² = a² − b² = 25 − 16 = 9，c = 3，焦点是 (0, ±3)。"}
+          ]
+        }
+      ]
+    },
+    derive:{
+      label:"根式化简",
+      steps:[
+        {
+          q:"化简 <span class='math'>√((x+c)²＋y²) ＋ √((x−c)²＋y²) = 2a</span> 时，第一步怎样做更省力？",
+          hint:"如果两边直接平方，会出现两个根式相乘的交叉项，根号仍然消不掉。",
+          options:[
+            {text:"两边直接平方",ok:false,why:"这样会出现根式乘积的交叉项，根号并没有消掉。先把一个根式移到右边，再平方，可以让平方后的根式乘积消失。"},
+            {text:"把一个根式移到右边，再两边平方",ok:true,why:"对。方程变成 √((x+c)²+y²) = 2a − √((x−c)²+y²)。平方后虽然还有根式，但只剩一个，便于第二次平方。"},
+            {text:"两边同时加上 2a",ok:false,why:"方程左边已经有两个根式，加 2a 不会减少根式个数。目标是消去根号，应该先移项再平方。"}
+          ]
+        },
+        {
+          q:"整理到 <span class='math'>a² − cx = a√((x−c)²＋y²)</span> 后，为什么还要再平方一次？",
+          hint:"看右边，还剩下一个根式；为了得到 x、y 的多项式方程，要继续消去它。",
+          options:[
+            {text:"为了消去右边的根式",ok:true,why:"对。两边再平方，得到 a⁴ − 2a²cx + c²x² = a²[(x−c)²+y²]，整理后根式就消失了。"},
+            {text:"为了把 a² 变成 a",ok:false,why:"再平方的目的不是降次，而是消去右边最后一个根式。平方后还要整理并提取公因式。"},
+            {text:"为了求焦点坐标",ok:false,why:"这一步是在化简方程，焦点坐标已经设为 (±c, 0)。再平方的直接目的，是消去最后一个根式。"}
+          ]
+        },
+        {
+          q:"整理得 <span class='math'>(a²−c²)x²＋a²y² = a²(a²−c²)</span> 后，为什么可以令 <span class='math'>b² = a²−c²</span>？",
+          hint:"定义里有 2a > 2c，所以 a > c > 0。a² − c² 是一个正数，而且它在图中对应一段有意义的线段。",
+          options:[
+            {text:"b 可以随便取，只要写起来方便",ok:false,why:"b 不是随便设的。因为 a > c > 0，所以 a² − c² > 0，可以设 b = √(a²−c²)，它的几何意义是短半轴。"},
+            {text:"因为 a > c > 0，所以 a²−c² > 0，可以设 b² = a²−c²，方程更简洁",ok:true,why:"对。由定义 2a > 2c，得 a > c > 0，因此 a²−c² > 0；令 b² = a²−c² 后，方程化为 x²/a² + y²/b² = 1。"},
+            {text:"因为 a 和 c 相等",ok:false,why:"定义要求 2a > 2c，即 a > c，所以 a 与 c 不相等；正因为 a²−c² > 0，才能开平方引入 b。"}
+          ]
+        }
+      ]
+    }
+  };
+  var startOrder=["definition","abc","focus","derive"];
+
+  function scrollBottom(){requestAnimationFrame(function(){log.scrollTop=log.scrollHeight;});}
+  function addMessage(kind,html,extraClass){
+    var m=document.createElement("div");m.className="msg "+kind;
+    if(kind==="bot"){
+      var who=document.createElement("div");who.className="who";who.textContent="小椭老师";m.appendChild(who);
+    }
+    var b=document.createElement("div");b.className="bubble"+(extraClass?" "+extraClass:"");
+    b.innerHTML=html;m.appendChild(b);log.appendChild(m);scrollBottom();
+    return b;
+  }
+  function addDivider(text){var d=document.createElement("div");d.className="divider";d.textContent=text;log.appendChild(d);scrollBottom();}
+  function stripHTML(html){var d=document.createElement("div");d.innerHTML=html;return d.textContent||"";}
+  function speakable(text){
+    return text.replace(/F₁/g,"F一").replace(/F₂/g,"F二").replace(/MF₁/g,"M F一").replace(/MF₂/g,"M F二")
+      .replace(/a²/g,"a的平方").replace(/b²/g,"b的平方").replace(/c²/g,"c的平方").replace(/x²/g,"x的平方").replace(/y²/g,"y的平方")
+      .replace(/√/g,"根号").replace(/≥/g,"大于等于").replace(/≤/g,"小于等于").replace(/>/g,"大于").replace(/</g,"小于")
+      .replace(/=/g,"等于").replace(/±/g,"正负").replace(/[|]/g,"").replace(/[·•→←]/g," ").replace(/\s+/g," ").trim();
+  }
+  function setStatus(text){$("avatarStatus").textContent=text;}
+  function stopSpeech(){if(speechOK){window.speechSynthesis.cancel();}setSpeaking(false);}
+  function setSpeaking(on){speaking=on;var panel=document.querySelector(".avatar-panel");if(panel)panel.classList.toggle("speaking",on);setStatus(on?"正在讲解…":"等你选一张卡");}
+  var cachedVoice=null;
+  function chooseVoice(){
+    if(!speechOK)return;
+    var vs=window.speechSynthesis.getVoices()||[];
+    if(!vs.length)return;
+    var zh=vs.filter(function(v){return /zh[-_]CN|Chinese|中文|普通话/i.test(v.lang+" "+v.name);});
+    var preferred=zh.find(function(v){return /Xiaoxiao|Xiaoyi|Yunxi|Huihui|Yaoyao|Tingting|Natural/i.test(v.name)&&!v.name.includes("Yunjian")&&!v.name.includes("Yunyang")})||zh[0]||vs.find(function(v){return /zh/i.test(v.lang)});
+    cachedVoice=preferred||null;
+  }
+  if(speechOK){chooseVoice();window.speechSynthesis.onvoiceschanged=chooseVoice;}
+  function speak(html){
+    if(!speechOK||!voiceOn)return;
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(speakable(stripHTML(html)));
+      u.lang="zh-CN";u.rate=.95;u.pitch=1.03;
+      if(!cachedVoice)chooseVoice();
+      if(cachedVoice)u.voice=cachedVoice;
+      u.onstart=function(){setSpeaking(true);};
+      u.onend=function(){setSpeaking(false);};
+      u.onerror=function(){setSpeaking(false);};
+      window.speechSynthesis.speak(u);
+    }catch(e){setSpeaking(false);}
+  }
+  function botSay(html,extraClass){var b=addMessage("bot",html,extraClass);speak(html);return b;}
+  function userSay(text){addMessage("user",stripHTML(text).replace(/[<>&]/g,"")); }
+  function setSuggestions(items){
+    sug.innerHTML="";
+    items.forEach(function(it){
+      var b=document.createElement("button");b.type="button";b.className="suggest-btn"+(it.primary?" primary":"")+(it.quiet?" quiet":"");
+      b.textContent=it.text;b.addEventListener("click",function(){if(it.action)it.action();else answer(it.option,it.stepId);});
+      sug.appendChild(b);
+    });
+  }
+  function updateProgress(){
+    $("progressText").textContent="已走完 "+state.completed.size+" / 4 张";
+    Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(t){
+      var id=t.dataset.topic;t.classList.toggle("done",state.completed.has(id));t.classList.toggle("active",state.flow===id);
+      t.setAttribute("aria-pressed",state.flow===id?"true":"false");
+    });
+  }
+  function homeSuggestions(){
+    setSuggestions([
+      {text:"我卡在：定义里的常数",action:function(){startFlow("definition");}},
+      {text:"我卡在：a、b、c 的关系",action:function(){startFlow("abc");}},
+      {text:"我卡在：焦点在哪条轴",action:function(){startFlow("focus");}},
+      {text:"我卡在：根式怎么化简",action:function(){startFlow("derive");}}
+    ]);
+  }
+  function startFlow(id){
+    stopSpeech();state.flow=id;state.step=0;state.phase="question";state.answered=false;
+    var f=flows[id];
+    addDivider("诊断卡 · "+f.label+" · 1 / "+f.steps.length);
+    $("modeLabel").textContent="正在诊断："+f.label;
+    updateProgress();askCurrent();
+  }
+  function askCurrent(){
+    var f=flows[state.flow],s=f.steps[state.step];state.phase="question";state.answered=false;
+    $("modeLabel").textContent="正在诊断："+f.label+" · "+(state.step+1)+"/"+f.steps.length;
+    botSay(s.q);
+    setSuggestions(s.options.map(function(o){return {text:o.text,option:o,stepId:state.step};}));
+  }
+  function answer(option,stepId){
+    if(state.phase!=="question"||state.step!==stepId)return;
+    state.phase="feedback";state.answered=true;
+    var f=flows[state.flow],s=f.steps[state.step];
+    userSay(option.text);
+    botSay(option.why,option.ok?"correct":"gentle");
+    var last=state.step===f.steps.length-1;
+    setSuggestions([{text:last?"把小椭的收口读完 →":"再追问一步 →",primary:true,action:function(){nextTurn();}}]);
+  }
+  function nextTurn(){
+    var f=flows[state.flow];
+    if(state.step<f.steps.length-1){state.step++;askCurrent();return;}
+    finishFlow();
+  }
+  function finishFlow(){
+    var id=state.flow,f=flows[id];state.completed.add(id);state.phase="done";
+    var wrap={
+      definition:"<strong>这张诊断卡收口：</strong>看到两个距离之和，先比 2a 和 2c。2a > 2c → 椭圆；2a = 2c → 线段 F₁F₂；2a < 2c → 轨迹不存在。定义里的“平面内”“两个定点”“距离之和为常数”“常数大于焦距”，一个都不能少。",
+      abc:"<strong>这张诊断卡收口：</strong>在椭圆中 a > b > 0，a 是长半轴。关系式是 a² = b² + c²，所以 c² = a² − b²。把它想成直角三角形：a 是斜边，b、c 是两条直角边。",
+      focus:"<strong>这张诊断卡收口：</strong>先把方程写成标准形式，再看 x²、y² 下面谁的分母大。大分母是 a²，a² 所在的那条轴就是长轴，焦点就在那条轴上；c² = a² − b²。",
+      derive:"<strong>这张诊断卡收口：</strong>化简两个根式相加的方程：先移项，使一边只剩一个根式；两边平方；整理后再次平方消去剩余根式；最后利用 a > c > 0，令 b² = a² − c²，化简为标准方程。"
+    }[id];
+    botSay(wrap,"correct");
+    $("modeLabel").textContent="这张诊断卡已完成";
+    updateProgress();
+    setSuggestions([
+      {text:"再走一遍这张卡",action:function(){startFlow(id);}},
+      {text:"换一个错因",primary:true,action:function(){home();}}
+    ]);
+  }
+  function home(){
+    stopSpeech();state.flow=null;state.step=0;state.phase="home";
+    $("modeLabel").textContent="自由问诊";updateProgress();
+    setSuggestions([
+      {text:"从定义边界开始",primary:true,action:function(){startFlow("definition");}},
+      {text:"a、b、c 的关系",action:function(){startFlow("abc");}},
+      {text:"焦点在哪条轴",action:function(){startFlow("focus");}},
+      {text:"根式怎么化简",action:function(){startFlow("derive");}}
+    ]);
+  }
+  function showSummary(){
+    stopSpeech();state.flow=null;state.phase="summary";
+    addDivider("课堂收口 · 小椭的三句话");
+    botSay("<strong>带走三句话：</strong><br>① 看定义：2a > 2c 才是椭圆；等于时是线段，小于时不存在。<br>② 看关系：a 最大，a² = b² + c²。<br>③ 看焦点：大分母在哪里，a² 就在哪里，焦点就在哪条轴上。","correct");
+    $("modeLabel").textContent="课堂收口";updateProgress();
+    setSuggestions([{text:"回到错因地图",primary:true,action:function(){home();}}]);
+  }
+  function hintCurrent(){
+    if(state.flow&&state.phase==="question"){
+      var s=flows[state.flow].steps[state.step];
+      botSay("<strong>换个说法：</strong>"+s.hint,"gentle");
+      setSuggestions(s.options.map(function(o){return {text:o.text,option:o,stepId:state.step};}));
+    }
+  }
+  function routeFree(text){
+    var t=text.trim();if(!t)return;
+    userSay(t);stopSpeech();
+    if(/总结|收口|三句话/.test(t)){showSummary();return;}
+    if(/不懂|不会|还是没明白|提示/.test(t)){if(state.flow&&state.phase==="question"){hintCurrent();}else{botSay("没关系，我们先挑一个最小的卡点。你可以点上面的错因地图，或者告诉我：定义、a、b、c、焦点、平方，哪一个最让你困惑？");homeSuggestions();}return;}
+    if(/答案|直接告诉我|告诉我结果/.test(t)){botSay("我可以帮你，但不想直接替你走完思考。先排除一个最不像的选项，或者用“我觉得……因为……”说一句你的判断，好吗？","gentle");return;}
+    if(/定义|常数|焦距|线段|轨迹|2a.*2c|谁大/.test(t)){startFlow("definition");return;}
+    if(/a\s*[、,，和与\/]?\s*b\s*[、,，和与\/]?\s*c|关系|斜边|勾股|a²|b²|c²/.test(t)){startFlow("abc");return;}
+    if(/焦点|分母|哪个轴|哪条轴|哪根轴|位置/.test(t)){startFlow("focus");return;}
+    if(/根式|根号|平方|化简|推导|移项/.test(t)){startFlow("derive");return;}
+    if(/你好|嗨|小椭老师/.test(t)){botSay("你好呀。我是小椭老师，今天我们只做一件事：把你卡住的那一步找出来。你想先从哪张诊断卡开始？");home();return;}
+    botSay("这个问题超出了我今天的诊断范围。我会先请老师来帮你定，可以吗？<br>目前我只处理四个卡点：<strong>定义边界、a、b、c 的关系、焦点位置、根式化简</strong>。你可以点上面的错因地图。","gentle");
+    setSuggestions([{text:"回到错因地图",primary:true,action:function(){home();}}]);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".topic"),function(t){t.addEventListener("click",function(){stopSpeech();startFlow(t.dataset.topic);});});
+  $("composeForm").addEventListener("submit",function(ev){ev.preventDefault();var v=$("studentInput").value;if(!v.trim())return;$("studentInput").value="";routeFree(v);});
+  $("summaryBtn").addEventListener("click",function(){stopSpeech();userSay("请小椭收口。");showSummary();});
+  $("resetChat").addEventListener("click",function(){state.flow=null;state.step=0;state.phase="home";state.completed.clear();stopSpeech();log.innerHTML="";boot();});
+  $("voiceBtn").addEventListener("click",function(){
+    if(!speechOK){setStatus("此设备不支持语音");return;}
+    voiceOn=!voiceOn;if(!voiceOn)stopSpeech();
+    this.textContent="语音讲解："+(voiceOn?"开":"关");this.setAttribute("aria-pressed",voiceOn?"true":"false");
+    if(voiceOn){botSay("语音已开启。我会把最重要的提示说给你听，也可以随时关闭。","gentle");}
+  });
+  if(!speechOK){$("voiceBtn").textContent="此浏览器不支持语音";$("voiceBtn").setAttribute("aria-pressed","false");$("voiceBtn").disabled=true;}
+  var dlg=$("teacherDialog");
+  $("teacherOpen").addEventListener("click",function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");});
+  $("teacherClose").addEventListener("click",function(){if(dlg.close)dlg.close();else dlg.removeAttribute("open");});
+  dlg.addEventListener("click",function(ev){if(ev.target===dlg&&dlg.close)dlg.close();});
+  function boot(){
+    state.flow=null;state.step=0;state.phase="home";stopSpeech();updateProgress();
+    log.innerHTML="";addDivider("错因诊断 · 第 1 次对话");
+    var greet="同学你好，我是小椭老师。今天不急着要答案。先告诉我——你最想先弄明白哪一步？";
+    addMessage("bot",greet);
+    home();
+    // Browsers generally block auto-play; the greeting is spoken on the first click if a Chinese voice exists.
+    var firstGesture=function(){document.removeEventListener("pointerdown",firstGesture);if(voiceOn&&!speaking){speak(greet);}};
+    document.addEventListener("pointerdown",firstGesture,{once:true});
+  }
+  boot();
+  window.__xiaoe={
+    get state(){return {flow:state.flow,step:state.step,phase:state.phase,completed:Array.from(state.completed),voiceOn:voiceOn,speechOK:speechOK};},
+    startFlow:startFlow,routeFree:routeFree,showSummary:showSummary,
+    choose:function(text){var s=state.flow&&state.phase==="question"?flows[state.flow].steps[state.step]:null;if(!s)return false;var o=s.options.find(function(x){return x.text===text});if(!o)return false;answer(o,state.step);return true;}
+  };
+})();
+</script>
+</body>
+</html>

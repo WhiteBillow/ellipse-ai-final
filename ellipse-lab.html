@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2038">
+  <title>椭圆实验室｜从一条绳到一个方程</title>
+  <style>
+    :root{
+      --navy:#0b2038; --navy-2:#102c49; --ink:#142a3f; --muted:#607285;
+      --paper:#f5f0e7; --paper-2:#fbf8f1; --line:#dcd4c7;
+      --coral:#ef6a4c; --coral-soft:#ffe5dd; --teal:#118b84; --teal-soft:#dff4ef;
+      --cyan:#63e7de; --gold:#ffd36a; --blue:#8fb0ff;
+      --shadow:0 22px 60px rgba(20,42,63,.12);
+      --radius:26px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:
+      radial-gradient(circle at 8% 10%,rgba(239,106,76,.10),transparent 28rem),
+      radial-gradient(circle at 92% 23%,rgba(17,139,132,.10),transparent 25rem),
+      var(--paper);
+      font-family:"Microsoft YaHei","Noto Sans SC","PingFang SC",system-ui,sans-serif;
+      line-height:1.65;-webkit-font-smoothing:antialiased}
+    button,input{font:inherit}
+    button{color:inherit}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+    .page{max-width:1380px;margin:0 auto;padding:22px 28px 56px}
+    .topbar{display:flex;align-items:center;gap:18px;justify-content:space-between;color:#fff;
+      background:linear-gradient(120deg,#0b2038,#123656);border-radius:24px;padding:15px 20px;
+      box-shadow:0 18px 38px rgba(11,32,56,.24);position:relative;overflow:hidden}
+    .topbar::after{content:"";position:absolute;width:380px;height:120px;right:-70px;top:-65px;border:1px solid rgba(255,255,255,.18);border-radius:50%;transform:rotate(-16deg)}
+    .brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1;min-width:max-content}
+    .brand-mark{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;
+      border:1.5px solid var(--cyan);color:var(--cyan);font:italic 700 28px/1 Georgia,serif;
+      box-shadow:inset 0 0 18px rgba(99,231,222,.18)}
+    .brand strong{display:block;letter-spacing:.06em;font-size:17px;line-height:1.25}
+    .brand small{display:block;font-size:10px;letter-spacing:.21em;color:#b9d7e9;margin-top:2px}
+    .lesson-chip{font-size:12px;letter-spacing:.08em;color:#d1e5f2;border:1px solid rgba(255,255,255,.21);
+      border-radius:999px;padding:7px 13px;position:relative;z-index:1;white-space:nowrap}
+    .top-actions{display:flex;gap:10px;position:relative;z-index:1}
+    .btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.24);color:#fff;
+      padding:9px 15px;border-radius:999px;cursor:pointer;transition:.2s}
+    .btn-ghost:hover{background:rgba(255,255,255,.18)}
+    .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(255px,.72fr);gap:28px;
+      padding:42px 8px 27px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--teal);font-weight:700;letter-spacing:.19em}
+    .eyebrow::before{content:"";width:32px;height:2px;background:var(--teal)}
+    h1{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:clamp(42px,6.6vw,86px);
+      line-height:1.02;letter-spacing:-.035em;margin:13px 0 15px;font-weight:800}
+    h1 em{font-style:normal;color:var(--coral);position:relative;display:inline-block}
+    h1 em::after{content:"";position:absolute;left:-3%;right:-3%;bottom:-7px;height:9px;border-radius:50%;
+      border-top:3px solid var(--coral);transform:rotate(-2deg);opacity:.7}
+    .lead{font-size:17px;color:#516477;max-width:700px;margin:0}
+    .mission{background:var(--paper-2);border:1px solid var(--line);border-radius:22px;padding:19px 22px;
+      box-shadow:0 12px 30px rgba(20,42,63,.06);position:relative}
+    .mission::before{content:"“";position:absolute;right:16px;top:-19px;font:italic 100px/1 Georgia,serif;color:rgba(17,139,132,.16)}
+    .mission span{display:block;font-size:11px;letter-spacing:.2em;color:var(--coral);font-weight:700;margin-bottom:7px}
+    .mission p{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px;line-height:1.58;margin:0}
+    .stepper{display:flex;gap:8px;margin:0 0 19px;overflow:auto;padding-bottom:4px}
+    .step,.tab{border:0;background:transparent;cursor:pointer;border-radius:999px;padding:10px 19px;
+      color:#576c7e;font-weight:700;white-space:nowrap;transition:.2s}
+    .step:hover,.tab:hover{background:rgba(255,255,255,.6);color:var(--ink)}
+    .step.active,.tab.active{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(11,32,56,.22)}
+    .step .num{font:italic 700 13px/1 Georgia,serif;margin-right:8px;color:var(--coral)}
+    .step.active .num{color:var(--cyan)}
+    .panel{display:none;animation:rise .35s ease both}
+    .panel.active{display:block}
+    @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+    .lab-grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(315px,.72fr);gap:18px;align-items:stretch}
+    .stage-card{background:linear-gradient(145deg,#0a1c30,#123553);border-radius:var(--radius);padding:13px;
+      color:#fff;box-shadow:0 24px 52px rgba(11,32,56,.24);display:flex;flex-direction:column;min-height:100%}
+    .stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 11px 13px}
+    .stage-title{font-size:13px;color:#c5dcec;letter-spacing:.06em}
+    .stage-title strong{color:#fff;margin-right:8px;font-size:14px;letter-spacing:.02em}
+    .legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:#b9d2e4}
+    .legend i{display:inline-block;width:17px;height:3px;border-radius:3px;vertical-align:middle;margin-right:5px}
+    .legend .l1{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+    .legend .l2{background:var(--coral)}
+    .legend .l3{background:var(--gold)}
+    .canvas-shell{position:relative;flex:1;min-height:400px;border-radius:18px;overflow:hidden;
+      background:radial-gradient(ellipse at 50% 45%,#163d61 0%,#0b223b 62%,#091a2d 100%);
+      border:1px solid rgba(255,255,255,.08)}
+    #labCanvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:default}
+    #labCanvas.can-drag{cursor:grab}
+    #labCanvas.dragging{cursor:grabbing}
+    .canvas-hint{position:absolute;left:15px;bottom:13px;font-size:11px;color:#a8c5d8;
+      background:rgba(9,26,45,.74);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;pointer-events:none}
+    .canvas-tag{position:absolute;right:15px;top:13px;font:italic 700 11px/1 Georgia,serif;letter-spacing:.16em;
+      color:#96b9d0;pointer-events:none}
+    .control{display:flex;flex-direction:column;gap:13px}
+    .control-card{background:var(--paper-2);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+    .control-card h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;line-height:1.3;margin:0 0 16px}
+    .field{margin:14px 0 18px}
+    .field-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+    .field label{font-size:13px;color:#526779;font-weight:700}
+    .field output{font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+    .field output small{font-size:11px;color:var(--muted);font-weight:500}
+    input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;
+      background:linear-gradient(90deg,var(--c),var(--c)) 0/var(--fill,50%) 100% no-repeat,#e3dccf;outline-offset:6px}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:23px;height:23px;border-radius:50%;background:#fff;
+      border:7px solid var(--c);box-shadow:0 3px 10px rgba(20,42,63,.23);cursor:pointer}
+    input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--c);cursor:pointer}
+    .seg{display:grid;grid-template-columns:1fr 1fr;background:#ede6db;border-radius:13px;padding:4px;gap:3px}
+    .seg button{border:0;border-radius:10px;background:transparent;padding:8px 6px;font-size:12px;font-weight:700;color:#657485;cursor:pointer}
+    .seg button.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(20,42,63,.08)}
+    .status{border-radius:14px;padding:12px 13px;font-size:12px;line-height:1.55;background:var(--teal-soft);color:#125e58;border:1px solid #bee7df}
+    .status.segment{background:#fff0d4;color:#805811;border-color:#f0d59c}
+    .status.none{background:#ffe8e2;color:#973d2c;border-color:#f4c3b8}
+    .status.circle{background:#e7efff;color:#365eaa;border-color:#c1d4fb}
+    .readout{border-top:1px dashed var(--line);margin-top:14px;padding-top:13px;font-size:12px;color:#617385}
+    .readout strong{color:var(--ink);font-variant-numeric:tabular-nums}
+    .eq-box{margin-top:14px;border:1px solid #cfe4df;background:#f1fbf8;border-radius:15px;padding:13px 12px;text-align:center;overflow-wrap:anywhere}
+    .eq-box .eq-label{display:block;font-size:10px;color:#5a7f7a;letter-spacing:.15em;margin-bottom:4px}
+    .eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:22px;line-height:1.3;color:#0f504c}
+    .eq sup{font-size:.72em;vertical-align:.42em}
+    .eq small{display:block;font-family:"Microsoft YaHei",sans-serif;font-size:11px;color:#64817e;margin-top:5px}
+    .btn-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .btn{border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(239,106,76,.25)}
+    .btn-primary:hover{transform:translateY(-1px);background:#e45b3d}
+    .btn-soft{background:#ece5d9;color:#31495d}
+    .btn-soft:hover{background:#e3dbcd}
+    .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+    .footline{font-size:11px;color:#82909c;text-align:center;margin-top:16px}
+    .sci-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:19px 0 0}
+    .fact{background:rgba(255,255,255,.52);border:1px solid var(--line);border-radius:17px;padding:15px 17px}
+    .fact b{display:block;font-size:12px;color:var(--coral);letter-spacing:.1em;margin-bottom:4px}
+    .fact span{font-size:13px;color:#506476;line-height:1.65}
+    .inner{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;box-shadow:var(--shadow)}
+    .inner-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;margin-bottom:19px}
+    .inner-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(25px,3vw,37px);line-height:1.2;margin:0}
+    .inner-head p{margin:0;color:#6b7d8c;font-size:13px;max-width:430px;text-align:right}
+    .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:12px;color:#6a7a88;margin-bottom:12px}
+    .dots{display:flex;gap:6px}
+    .dots i{width:26px;height:4px;background:#e2dacb;border-radius:99px}
+    .dots i.done{background:var(--teal)}
+    .dots i.now{background:var(--coral)}
+    .question{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(21px,2.4vw,29px);line-height:1.5;font-weight:700;margin:0 0 19px}
+    .question .math{font-family:"Cambria Math","Times New Roman",serif;font-style:italic;font-weight:500;letter-spacing:.02em}
+    .options{display:grid;gap:9px}
+    .option{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);
+      background:#fff;border-radius:15px;padding:14px 16px;cursor:pointer;font-size:15px;transition:.18s;line-height:1.55}
+    .option:hover:not(:disabled){border-color:#e89d8b;background:#fff9f5;transform:translateX(2px)}
+    .option:disabled{cursor:default}
+    .option .key{flex:0 0 27px;height:27px;border-radius:50%;background:#efe9de;display:grid;place-items:center;
+      font:700 13px/1 Georgia,serif;color:#6d7c8b;margin-top:2px}
+    .option.correct{border-color:#63b9a9;background:#effaf6}
+    .option.correct .key{background:var(--teal);color:#fff}
+    .option.wrong{border-color:#ea9e8b;background:#fff4f0}
+    .option.wrong .key{background:var(--coral);color:#fff}
+    .feedback{display:none;margin-top:15px;border-left:4px solid var(--teal);background:#eef9f6;border-radius:0 14px 14px 0;
+      padding:13px 16px;font-size:14px;line-height:1.75}
+    .feedback.show{display:block}
+    .feedback.wrong{border-color:var(--coral);background:#fff4ef}
+    .feedback b{color:var(--ink)}
+    .quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}
+    .result{display:none;text-align:center;padding:22px 8px 12px}
+    .result.show{display:block}
+    .result .badge{width:93px;height:93px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;
+      font:italic 800 38px/1 Georgia,serif;color:#0e6d65;background:radial-gradient(circle at 35% 30%,#d6f8ee,#b0e6d9);
+      border:1px solid #a0d9cc;box-shadow:0 15px 30px rgba(17,139,132,.14)}
+    .result h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;margin:0 0 8px}
+    .result p{color:#657887;margin:0 0 17px}
+    .challenge-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+    .problem{background:var(--navy);color:#fff;border-radius:21px;padding:23px 23px 25px;position:relative;overflow:hidden}
+    .problem::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:1px solid rgba(99,231,222,.25);right:-90px;bottom:-117px}
+    .problem .tag{color:var(--cyan);letter-spacing:.15em;font-size:11px;font-weight:700}
+    .problem h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:22px;margin:8px 0 10px}
+    .problem p{font-size:14px;color:#c7dbe9;line-height:1.85;margin:0 0 9px}
+    .problem .m{font-family:"Cambria Math","Times New Roman",serif;font-size:18px;color:#fff;font-style:italic}
+    .problem .given{display:grid;gap:5px;margin-top:14px;font-size:14px;color:#fff}
+    .challenge-steps{display:flex;flex-direction:column;gap:10px}
+    .cstep{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:15px;
+      padding:13px 15px;animation:rise .3s ease both}
+    .cstep .n{flex:0 0 28px;height:28px;border-radius:50%;background:#eaf5f2;color:#0e7c74;font:800 13px/28px Georgia,serif;text-align:center}
+    .cstep h4{font-size:14px;margin:1px 0 4px}
+    .cstep p{font-size:14px;color:#647684;line-height:1.75;margin:0}
+    .cstep .math{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;color:#133a52}
+    .cstep.final{border-color:#efb4a5;background:#fff8f4}
+    .cstep.final .n{background:var(--coral-soft);color:#b24a32}
+    .teacher-note{background:#fff8e9;border:1px dashed #e5c780;border-radius:15px;padding:14px 16px;font-size:13px;line-height:1.75;color:#765b25;margin-top:16px}
+    .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:13px}
+    dialog{border:1px solid var(--line);border-radius:24px;padding:0;max-width:min(92vw,460px);width:100%;background:var(--paper-2);
+      color:var(--ink);box-shadow:0 30px 90px rgba(7,22,38,.3)}
+    dialog::backdrop{background:rgba(5,17,30,.54);backdrop-filter:blur(4px)}
+    .dialog-in{padding:24px 25px 22px}
+    .dialog-in h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;line-height:1.3;margin:0}
+    .close{border:0;background:#eae2d5;border-radius:50%;width:35px;height:35px;cursor:pointer;font-size:18px;line-height:1}
+    .dialog-in h3{font-size:13px;color:var(--teal);letter-spacing:.06em;margin:18px 0 6px}
+    .dialog-in p,.dialog-in li{font-size:13px;color:#526576;line-height:1.75}
+    .dialog-in p{margin:0 0 8px}
+    .dialog-in ul{padding-left:19px;margin:4px 0 10px}
+    .dialog-in .tiny{font-size:11px;color:#84929e;border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+    footer.site{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:29px 7px 0;color:#7c8b97;font-size:11px}
+    .noscript{background:#fff0ea;color:#8f3a26;padding:16px;border-radius:14px;margin:15px 0}
+    @media(max-width:1050px){
+      .lab-grid{grid-template-columns:1fr}
+      .control{display:grid;grid-template-columns:1.25fr .75fr;align-items:start}
+      .control .btn-row{grid-column:1/-1}
+      .control .footline{grid-column:1/-1}
+      .hero{grid-template-columns:1fr;gap:18px}
+      .mission{max-width:620px}
+    }
+    @media(max-width:740px){
+      .page{padding:12px 14px 38px}
+      .topbar{border-radius:19px;padding:12px 13px;gap:8px}
+      .lesson-chip{display:none}
+      .top-actions .btn-ghost{padding:8px 11px;font-size:12px}
+      .hero{padding:29px 5px 19px}
+      .lead{font-size:15px}
+      .lab-grid{gap:11px}
+      .stage-card{border-radius:20px;padding:9px}
+      .stage-head{padding:6px 7px 10px;align-items:flex-start;flex-direction:column}
+      .legend{font-size:10px;gap:9px}
+      .canvas-shell{min-height:390px;border-radius:15px}
+      .control{display:flex}
+      .sci-grid{grid-template-columns:1fr}
+      .inner{padding:20px 16px;border-radius:20px}
+      .inner-head{align-items:flex-start;flex-direction:column;gap:6px}
+      .inner-head p{text-align:left}
+      .challenge-grid{grid-template-columns:1fr}
+      .quiz-actions{align-items:flex-start;flex-direction:column}
+      .btn-row{grid-template-columns:1fr 1fr}
+      footer.site{display:block}
+      footer.site span{display:block;margin-top:6px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+    }
+    @media print{
+      .topbar,.hero,.stepper,.btn-row,.btn,.teacher-close,.stage-card{box-shadow:none}
+      .topbar{color:#000;background:#fff;border:1px solid #bbb}
+      .brand small,.lesson-chip{color:#333}
+      .brand-mark{color:#000;border-color:#333}
+      .btn-ghost{display:none}
+      .hero{padding-top:20px}
+      .stage-card{background:#fff;color:#000;border:1px solid #bbb}
+      .canvas-shell{border-color:#bbb}
+      .panel{display:none!important}
+      #panel-lab{display:block!important}
+      .control{grid-template-columns:1fr!important;display:block}
+      .control-card,.inner{box-shadow:none}
+      footer.site{display:none}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">e</div>
+      <div><strong>椭圆实验室</strong><small>ELLIPSE LAB · 3.1.1</small></div>
+    </div>
+    <div class="lesson-chip">人教A版 · 选择性必修第一册 · 高二</div>
+    <div class="top-actions">
+      <button class="btn-ghost" id="teacherOpen" aria-haspopup="dialog">教师提示</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="pageTitle">
+    <div>
+      <div class="eyebrow">从一条绳到一个方程</div>
+      <h1 id="pageTitle">椭圆，<em>动</em>起来看。</h1>
+      <p class="lead">拖一拖参数，观察轨迹如何从椭圆变成线段，再发现 <span style="font-family:'Cambria Math',serif;font-style:italic">a</span>、<span style="font-family:'Cambria Math',serif;font-style:italic">b</span>、<span style="font-family:'Cambria Math',serif;font-style:italic">c</span> 的关系。</p>
+    </div>
+    <aside class="mission" aria-label="本课核心任务">
+      <span>今日任务 · CORE QUESTION</span>
+      <p>用“到两定点的距离之和”解释椭圆，并写出它的标准方程。</p>
+    </aside>
+  </section>
+
+  <nav class="stepper" role="tablist" aria-label="学习环节">
+    <button class="step active" id="tab-lab" role="tab" aria-selected="true" aria-controls="panel-lab" data-panel="lab"><span class="num">01</span>实验台 · 调参数</button>
+    <button class="step" id="tab-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" data-panel="quiz"><span class="num">02</span>通关检测 · 辨条件</button>
+    <button class="step" id="tab-challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge"><span class="num">03</span>方程建造局 · 用一用</button>
+  </nav>
+
+  <noscript><div class="noscript">本互动实验需要启用 JavaScript 才能运行。请在浏览器设置中启用后重新打开本文件。</div></noscript>
+
+  <section class="panel active" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+    <div class="lab-grid">
+      <div class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title"><strong>实验台</strong><span id="axisTitle">焦点在 x 轴</span></div>
+          <div class="legend" aria-label="图例"><span><i class="l1"></i>轨迹</span><span><i class="l2"></i>MF₁、MF₂</span><span><i class="l3"></i>动点 M</span></div>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="labCanvas" role="img" aria-label="平面直角坐标系中的椭圆实验图：拖动下方参数改变绳长和焦距，图中蓝色曲线为动点轨迹，橙色线段为动点到两焦点的距离。">你的浏览器暂不支持 Canvas 画布，请使用较新的 Edge 或 Chrome 打开。</canvas>
+          <div class="canvas-tag">F₁ · F₂ · M</div>
+          <div class="canvas-hint" id="canvasHint">拖动点 M，或让 M 走一圈</div>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="control-card">
+          <h2>把变量握在手里。</h2>
+          <div class="field">
+            <div class="field-row"><label for="aRange">绳长 2a</label><output id="aOut" for="aRange">10.0</output></div>
+            <input id="aRange" type="range" min="3" max="8" step="0.1" value="5" style="--c:#118b84" aria-describedby="aHelp">
+            <span id="aHelp" hidden>绳长的一半为 a，决定椭圆的长轴。</span>
+          </div>
+          <div class="field">
+            <div class="field-row"><label for="cRange">焦距 2c</label><output id="cOut" for="cRange">6.0</output></div>
+            <input id="cRange" type="range" min="0" max="8" step="0.1" value="3" style="--c:#ef6a4c" aria-describedby="cHelp">
+            <span id="cHelp" hidden>焦距的一半为 c，决定两个焦点离中心有多远。</span>
+          </div>
+          <div class="field" style="margin-bottom:12px">
+            <div class="field-row"><span id="axisLabel" style="font-size:13px;color:#526779;font-weight:700">焦点方向</span></div>
+            <div class="seg" role="group" aria-labelledby="axisLabel">
+              <button type="button" class="active" id="axisX" aria-pressed="true">横向 · 焦点在 x 轴</button>
+              <button type="button" id="axisY" aria-pressed="false">纵向 · 焦点在 y 轴</button>
+            </div>
+          </div>
+          <div class="status" id="statusBox" aria-live="polite"><strong>✓ 椭圆</strong>：2a = 10.0 &gt; 2c = 6.0。</div>
+          <div class="readout" aria-live="off">
+            <span>|MF₁| ≈ <strong id="r1Out">4.33</strong></span>　
+            <span>|MF₂| ≈ <strong id="r2Out">5.66</strong></span>　
+            <span>和 = <strong id="sumOut">10.00</strong></span>
+          </div>
+          <div class="eq-box">
+            <span class="eq-label">此刻的轨迹方程</span>
+            <div class="eq" id="equationOut">x² / 25 + y² / 16 = 1</div>
+            <small id="abcOut">a² = 25，b² = 16，c² = 9　·　a² = b² + c²</small>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="runBtn" type="button">让点 M 走一圈</button>
+          <button class="btn btn-soft" id="resetBtn" type="button">重置</button>
+        </div>
+        <div class="footline">单文件 · 离线可用 · 不采集任何数据</div>
+      </div>
+    </div>
+    <div class="sci-grid">
+      <div class="fact"><b>观察 01 · 和的秘密</b><span>无论 M 走到哪里，两条橙色线段长度相加，读数始终约等于 2a。</span></div>
+      <div class="fact"><b>观察 02 · 谁在决定形状</b><span>固定 2a，只增大 2c：焦点越分越开，椭圆越“扁”。</span></div>
+      <div class="fact"><b>观察 03 · 边界在哪里</b><span>把 2c 调到与 2a 相等，再看一眼——曲线消失了，只剩下线段 F₁F₂。</span></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div class="inner">
+      <div class="inner-head">
+        <h2>通关检测：把“看见”说清楚。</h2>
+        <p>共 4 题。第一次作答即记录结果；答错也能继续，并会得到讲解。</p>
+      </div>
+      <div class="quiz-top"><span id="quizProgress">第 1 / 4 题</span><div class="dots" id="quizDots" aria-hidden="true"></div></div>
+      <div id="quizBody">
+        <h3 class="question" id="questionText"></h3>
+        <div class="options" id="optionBox"></div>
+        <div class="feedback" id="feedbackBox" role="status" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <span style="font-size:12px;color:#7e8d99">不排名、不记名；仅在本页统计首答，关闭即清空。</span>
+          <button class="btn btn-primary" id="nextBtn" type="button" style="display:none">下一题 →</button>
+        </div>
+      </div>
+      <div class="result" id="quizResult" role="status" aria-live="polite">
+        <div class="badge" id="resultBadge">4/4</div>
+        <h3 id="resultTitle">通关成功。</h3>
+        <p id="resultText">你已经能用“和大于焦距”辨条件、用“大分母”定焦点。</p>
+        <button class="btn btn-primary" id="againBtn" type="button">再测一次</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
+    <div class="inner">
+      <div class="inner-head">
+        <h2>方程建造局：例1，一步都不跳。</h2>
+        <p>先在纸上算，再点开下一步；如果你的做法不同，也欢迎比较。</p>
+      </div>
+      <div class="challenge-grid">
+        <div class="problem">
+          <span class="tag">人教A版 · 例1</span>
+          <h3>已知焦点与一个点，求标准方程。</h3>
+          <p>椭圆的两个焦点坐标分别是 <span class="m">(−2, 0)</span>、<span class="m">(2, 0)</span>，并且经过点 <span class="m">(5/2, −3/2)</span>。求它的标准方程。</p>
+          <div class="given"><span>● 焦点在 <span class="m">x</span> 轴　→　<span class="m">c = 2</span></span><span>● 设方程：<span class="m">x²/a² + y²/b² = 1</span></span></div>
+          <div class="teacher-note" id="hintBox">先别急着平方。用椭圆的定义：椭圆上一点到两焦点的距离之和，等于 2a。</div>
+        </div>
+        <div>
+          <div class="challenge-steps" id="challengeSteps" aria-live="polite"></div>
+          <div class="btn-row" style="margin-top:13px">
+            <button class="btn btn-primary" id="nextStepBtn" type="button">揭晓下一步</button>
+            <button class="btn btn-soft" id="challengeResetBtn" type="button">重新来</button>
+          </div>
+        </div>
+      </div>
+      <div class="teacher-note">教师可追问：为什么设成焦点在 x 轴？为什么求出的是“第一次平方前”的距离和？如果把点换成 (5/2, 3/2)，结果会变吗？</div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <span>数学可视化：图形与读数由程序实时计算。公式与课时目标对齐人教A版选择性必修第一册 3.1.1。</span>
+    <span>《教育人工智能》课程作业 · 离线互动原型 · AI辅助开发</span>
+  </footer>
+</div>
+
+<dialog id="teacherDialog" aria-labelledby="teacherTitle">
+  <div class="dialog-in">
+    <div class="dialog-head"><h2 id="teacherTitle">给老师的 5 分钟用法</h2><button class="close" id="teacherClose" type="button" aria-label="关闭教师提示">×</button></div>
+    <p><b>定位：</b>课中“练习与探究”环节，用来突破“定义中为什么必须 2a &gt; 2c”和“焦点位置怎么判”。建议两人一机，先玩后问。</p>
+    <h3>01 · 调一调（约 2 分钟）</h3>
+    <ul>
+      <li>固定 2a = 10，把 2c 从 0 慢慢调到 16：请学生说轨迹名称和形状变化。</li>
+      <li>把 2c 调回 6，拖动 M：观察两段距离之和有没有改变。</li>
+    </ul>
+    <h3>02 · 归纳与检测（约 3 分钟）</h3>
+    <ul>
+      <li>请学生用自己的话归纳：<b>2a &gt; 2c → 椭圆；2a = 2c → 线段 F₁F₂；2a &lt; 2c → 轨迹不存在。</b></li>
+      <li>完成“通关检测”4 题；错题回到“实验台”或教材 3.1.1。</li>
+      <li>“方程建造局”可作为例1的支架，也可留作课后复盘。</li>
+    </ul>
+    <h3>03 · 预期回答</h3>
+    <p>① 和不变，始终为 2a。② 2a 固定时，c 越大，b² = a² − c² 越小，椭圆越扁。③ 分母越大，a² 就在它下面；焦点在“大分母”对应的坐标轴。</p>
+    <p class="tiny">边界说明：c = 0 时两焦点重合，轨迹为圆，是极限情形；教材椭圆定义要求两个定点不同，因此本课判定椭圆时取 2a &gt; 2c &gt; 0。数据只在本页内计算，不保存。</p>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var canvas=$("labCanvas"), ctx=canvas.getContext("2d");
+  var state={a:5,c:3,axis:"x",theta:0.92,running:false,drag:false,last:0,raf:0};
+  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var aRange=$("aRange"), cRange=$("cRange");
+  var TAU=Math.PI*2;
+
+  function fmt(n,d){d=(d===undefined?2:d); var v=Number(n).toFixed(d); return v.replace(/\.0+$/,"").replace(/(\.[0-9]*[1-9])0+$/,"$1");}
+  function kind(){if(Math.abs(state.a-state.c)<1e-8)return "segment"; if(state.a<state.c)return "none"; if(state.c<1e-8)return "circle"; return "ellipse";}
+  function bValue(){var v=state.a*state.a-state.c*state.c;return v>0?Math.sqrt(v):0;}
+  function paintRange(el){var p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty("--fill",p+"%");}
+  function outputText(){
+    $("aOut").innerHTML=fmt(state.a*2,1)+" <small>→ a = "+fmt(state.a,1)+"</small>";
+    $("cOut").innerHTML=fmt(state.c*2,1)+" <small>→ c = "+fmt(state.c,1)+"</small>";
+  }
+  function equationHTML(){
+    var k=kind();
+    if(k==="none")return "不存在轨迹";
+    if(k==="segment")return "线段 F₁F₂　（2a = 2c）";
+    if(k==="circle")return "x² + y² = "+fmt(state.a*state.a)+"　（c = 0）";
+    var b2=fmt(state.a*state.a-state.c*state.c), a2=fmt(state.a*state.a);
+    if(state.axis==="x")return "x² / "+a2+" + y² / "+b2+" = 1";
+    return "y² / "+a2+" + x² / "+b2+" = 1";
+  }
+  function abcText(){
+    var k=kind();
+    if(k==="none")return "3 个读数：2a = "+fmt(2*state.a,1)+"，2c = "+fmt(2*state.c,1);
+    if(k==="segment")return "2a = 2c = "+fmt(2*state.a,1)+"　·　退化情形不写成椭圆标准方程";
+    var b2=fmt(state.a*state.a-state.c*state.c);
+    if(k==="circle")return "c = 0，b = a；轨迹为圆，是极限情形";
+    return "a² = "+fmt(state.a*state.a)+"，b² = "+b2+"，c² = "+fmt(state.c*state.c)+"　·　a² = b² + c²";
+  }
+  function updateReadout(r1,r2){
+    if(r1===null){$("r1Out").textContent="—";$("r2Out").textContent="—";$("sumOut").textContent="—";return;}
+    $("r1Out").textContent=fmt(r1,2);$("r2Out").textContent=fmt(r2,2);$("sumOut").textContent=fmt(r1+r2,2);
+  }
+  function refresh(){
+    var k=kind();
+    paintRange(aRange);paintRange(cRange);outputText();
+    $("axisTitle").textContent=state.axis==="x"?"焦点在 x 轴":"焦点在 y 轴";
+    $("equationOut").innerHTML=equationHTML();
+    $("abcOut").textContent=abcText();
+    var box=$("statusBox");box.className="status "+k;
+    if(k==="ellipse"){
+      box.innerHTML="<strong>✓ 椭圆</strong>：2a = "+fmt(2*state.a,1)+" &gt; 2c = "+fmt(2*state.c,1)+"。焦点在 "+state.axis+" 轴。";
+    }else if(k==="circle"){
+      box.innerHTML="<strong>○ 圆（极限情形）</strong>：c = 0，两焦点重合。此时 b = a，不是两个不同定点所定义的椭圆。";
+    }else if(k==="segment"){
+      box.innerHTML="<strong>— 线段 F₁F₂</strong>：2a = 2c，只有两焦点之间的点满足距离之和不变。";
+    }else{
+      box.innerHTML="<strong>× 轨迹不存在</strong>：2a &lt; 2c，两段距离之和不可能是 "+fmt(2*state.a,1)+"，因为最短也已是两焦点之间的距离 "+fmt(2*state.c,1)+"。";
+    }
+    var canMove=(k==="ellipse"||k==="circle");
+    $("runBtn").disabled=!canMove;
+    canvas.classList.toggle("can-drag",canMove);
+    $("canvasHint").textContent=canMove?"拖动点 M，或让 M 走一圈":"2a 与 2c 相等或不足时，没有可拖动的椭圆轨迹";
+    if(!canMove)stopRun();
+    if(canMove){$("runBtn").textContent=state.running?"暂停演示":"让点 M 走一圈";}
+    draw();
+  }
+  function draw(){
+    if(!ctx)return;
+    var rect=canvas.getBoundingClientRect();
+    if(rect.width<10||rect.height<10)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2), w=rect.width, h=rect.height;
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var cx=w/2, cy=h/2, S=Math.min((w-36)/(2*8.55),(h-50)/(2*8.55)), k=kind(), a=state.a, c=state.c, b=bValue();
+    var rx=(state.axis==="x"?a:b)*S, ry=(state.axis==="x"?b:a)*S;
+    // soft halo
+    var halo=ctx.createRadialGradient(cx,cy,10,cx,cy,Math.max(w,h)*.58);
+    halo.addColorStop(0,"rgba(48,121,155,.22)");halo.addColorStop(1,"rgba(8,25,42,0)");
+    ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+    // dot grid
+    ctx.save();ctx.fillStyle="rgba(149,196,224,.15)";
+    for(var gx=cx%S;gx<w;gx+=S){for(var gy=cy%S;gy<h;gy+=S){ctx.beginPath();ctx.arc(gx,gy,1,0,TAU);ctx.fill();}}
+    ctx.restore();
+    // axes
+    ctx.save();ctx.strokeStyle="rgba(170,207,229,.29)";ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+    ctx.fillStyle="rgba(181,216,236,.68)";ctx.font="italic 13px Cambria Math, Times New Roman, serif";
+    ctx.fillText("x",w-18,cy-9);ctx.fillText("y",cx+10,18);
+    // ticks and numbers
+    ctx.font="11px Arial,sans-serif";ctx.globalAlpha=.55;
+    for(var i=-7;i<=7;i++){
+      if(i===0||Math.abs(i*S)>Math.min(w,h)*.45)continue;
+      var px=cx+i*S,py=cy+i*S;
+      ctx.strokeStyle="rgba(170,207,229,.4)";ctx.beginPath();ctx.moveTo(px,cy-4);ctx.lineTo(px,cy+4);ctx.moveTo(cx-4,py);ctx.lineTo(cx+4,py);ctx.stroke();
+    }
+    ctx.globalAlpha=1;ctx.restore();
+    // foci
+    var f1={x:cx-(state.axis==="x"?c*S:0),y:cy-(state.axis==="y"?c*S:0)};
+    var f2={x:cx+(state.axis==="x"?c*S:0),y:cy+(state.axis==="y"?c*S:0)};
+    function point(p,label,color){
+      ctx.save();ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;
+      ctx.beginPath();ctx.arc(p.x,p.y,5,0,TAU);ctx.fill();ctx.restore();
+      ctx.save();ctx.fillStyle="#f2fbff";ctx.font="700 15px Cambria Math, Times New Roman, serif";
+      var ox=state.axis==="x"?-27:14, oy=state.axis==="x"?-15:4;
+      ctx.fillText(label,p.x+ox,p.y+oy);ctx.restore();
+    }
+    if(k!=="none"){
+      // trajectory
+      ctx.save();
+      if(k==="segment"){
+        ctx.strokeStyle="#ff8b71";ctx.lineWidth=9;ctx.lineCap="round";ctx.shadowColor="#ff8b71";ctx.shadowBlur=16;
+        ctx.beginPath();ctx.moveTo(f1.x,f1.y);ctx.lineTo(f2.x,f2.y);ctx.stroke();
+      }else{
+        ctx.strokeStyle="#63e7de";ctx.lineWidth=3;ctx.shadowColor="#63e7de";ctx.shadowBlur=16;
+        ctx.beginPath();ctx.ellipse(cx,cy,Math.max(1,rx),Math.max(1,ry),0,0,TAU);ctx.stroke();
+        ctx.shadowBlur=0;ctx.lineWidth=1;ctx.strokeStyle="rgba(99,231,222,.26)";
+        ctx.beginPath();ctx.ellipse(cx,cy,Math.max(1,rx),Math.max(1,ry),0,0,TAU);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // foci always exist, even when the locus itself is empty
+    ctx.save();ctx.fillStyle="#ffd36a";ctx.shadowColor="#ffd36a";ctx.shadowBlur=9;
+    [f1,f2].forEach(function(p){ctx.beginPath();ctx.arc(p.x,p.y,5,0,TAU);ctx.fill();});
+    ctx.restore();
+    ctx.save();ctx.fillStyle="#fff5d8";ctx.font="700 15px Cambria Math, Times New Roman, serif";
+    if(state.axis==="x"){
+      ctx.fillText("F₁",f1.x-13,f1.y+24);ctx.fillText("F₂",f2.x-10,f2.y+24);
+    }else{
+      ctx.fillText("F₁",f1.x+13,f1.y+4);ctx.fillText("F₂",f2.x+13,f2.y+4);
+    }
+    ctx.restore();
+    if(k==="none"){
+      ctx.save();
+      ctx.fillStyle="rgba(255,255,255,.12)";ctx.font="800 44px 'Microsoft YaHei',sans-serif";ctx.textAlign="center";
+      ctx.fillText("轨迹不存在",cx,cy+2);ctx.font="13px 'Microsoft YaHei',sans-serif";ctx.fillStyle="rgba(205,227,240,.66)";
+      ctx.fillText("2a < 2c：两段距离之和不可能小于两焦点之间的距离",cx,cy+32);ctx.restore();
+    }
+    // M and connecting segments
+    if(k==="ellipse"||k==="circle"){
+      var mx=cx+rx*Math.cos(state.theta), my=cy+ry*Math.sin(state.theta);
+      ctx.save();ctx.lineWidth=2.2;ctx.lineCap="round";
+      ctx.strokeStyle="#ff967d";ctx.beginPath();ctx.moveTo(f1.x,f1.y);ctx.lineTo(mx,my);ctx.stroke();
+      ctx.strokeStyle="#9eb7ff";ctx.beginPath();ctx.moveTo(f2.x,f2.y);ctx.lineTo(mx,my);ctx.stroke();
+      // dotted equal-sum annotation near top
+      ctx.restore();
+      ctx.save();ctx.fillStyle="#fff5d8";ctx.shadowColor="#ffb565";ctx.shadowBlur=18;
+      ctx.beginPath();ctx.arc(mx,my,7,0,TAU);ctx.fill();ctx.restore();
+      ctx.save();ctx.fillStyle="#0b2038";ctx.beginPath();ctx.arc(mx,my,3.2,0,TAU);ctx.fill();ctx.restore();
+      ctx.save();ctx.fillStyle="#fff2cf";ctx.font="800 16px Cambria Math, Times New Roman, serif";
+      ctx.fillText("M",mx+10,my-10);
+      ctx.font="700 13px 'Microsoft YaHei',sans-serif";ctx.fillStyle="rgba(226,246,242,.9)";ctx.textAlign="center";
+      ctx.fillText("|MF₁| + |MF₂| = 2a",cx,28);
+      ctx.restore();
+      // store readings in data units
+      var r1=Math.sqrt((mx-f1.x)*(mx-f1.x)+(my-f1.y)*(my-f1.y))/S;
+      var r2=Math.sqrt((mx-f2.x)*(mx-f2.x)+(my-f2.y)*(my-f2.y))/S;
+      updateReadout(r1,r2);
+    }else{
+      updateReadout(null,null);
+    }
+  }
+  function stopRun(){state.running=false;if(state.raf){cancelAnimationFrame(state.raf);state.raf=0;}var rb=$("runBtn");if(rb&&!rb.disabled)rb.textContent="让点 M 走一圈";}
+  function frame(ts){
+    if(!state.running)return;
+    if(!state.last)state.last=ts;
+    var dt=Math.min(.05,(ts-state.last)/1000);state.last=ts;
+    state.theta=(state.theta+dt*.94)%TAU;draw();state.raf=requestAnimationFrame(frame);
+  }
+  function startRun(){
+    if(kind()!=="ellipse"&&kind()!=="circle")return;
+    state.running=!state.running;state.last=0;
+    if(state.running){$("runBtn").textContent="暂停演示";state.raf=requestAnimationFrame(frame);}
+    else{stopRun();}
+  }
+  function setAxis(axis){
+    state.axis=axis;$("axisX").classList.toggle("active",axis==="x");$("axisX").setAttribute("aria-pressed",axis==="x");
+    $("axisY").classList.toggle("active",axis==="y");$("axisY").setAttribute("aria-pressed",axis==="y");
+    refresh();
+  }
+  aRange.addEventListener("input",function(){state.a=+aRange.value;refresh();});
+  cRange.addEventListener("input",function(){state.c=+cRange.value;refresh();});
+  $("axisX").addEventListener("click",function(){setAxis("x")});
+  $("axisY").addEventListener("click",function(){setAxis("y")});
+  $("runBtn").addEventListener("click",startRun);
+  $("resetBtn").addEventListener("click",function(){state.a=5;state.c=3;state.axis="x";aRange.value=5;cRange.value=3;state.theta=.92;state.running=false;stopRun();setAxis("x");refresh();});
+  var activePointer=null;
+  function pointerTheta(ev){
+    var r=canvas.getBoundingClientRect(), a=state.a, k=kind(), b=bValue();
+    var rx=(state.axis==="x"?a:b)*(Math.min((r.width-36)/(2*8.55),(r.height-50)/(2*8.55)));
+    var ry=(state.axis==="x"?b:a)*(Math.min((r.width-36)/(2*8.55),(r.height-50)/(2*8.55)));
+    var dx=(ev.clientX-r.left-r.width/2), dy=(ev.clientY-r.top-r.height/2);
+    if(rx<1||ry<1)return state.theta;
+    return Math.atan2(dy/ry,dx/rx);
+  }
+  canvas.addEventListener("pointerdown",function(ev){
+    if(kind()!=="ellipse"&&kind()!=="circle")return;
+    activePointer=ev.pointerId;canvas.setPointerCapture(ev.pointerId);state.drag=true;stopRun();canvas.classList.add("dragging");
+    state.theta=pointerTheta(ev);draw();ev.preventDefault();
+  });
+  canvas.addEventListener("pointermove",function(ev){if(!state.drag||ev.pointerId!==activePointer)return;state.theta=pointerTheta(ev);draw();});
+  function endDrag(ev){if(ev.pointerId!==activePointer)return;state.drag=false;activePointer=null;canvas.classList.remove("dragging");}
+  canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);
+  if(window.ResizeObserver){new ResizeObserver(function(){draw();}).observe(canvas);}else{window.addEventListener("resize",draw);}
+
+  // ---------- quiz ----------
+  var quiz=[
+    {q:"绳长实验里，若 <span class='math'>2a = 2c</span>，点 M 的轨迹是什么？",o:["椭圆","线段 F₁F₂","轨迹不存在","两条射线"],ans:1,why:"当 2a = 2c，M 只能落在线段 F₁F₂ 上；此时距离之和仍等于 2c。但轨迹已经不是椭圆，所以定义必须写 2a > 2c。"},
+    {q:"若 <span class='math'>2a < 2c</span>，点 M 的轨迹又是什么？",o:["更扁的椭圆","线段 F₁F₂","轨迹不存在","一个圆"],ans:2,why:"两焦点之间的距离已经是 2c。对任意点 M，|MF₁| + |MF₂| ≥ |F₁F₂| = 2c。因此距离之和不可能小于 2c，轨迹不存在。"},
+    {q:"椭圆 <span class='math'>x²/16 + y²/25 = 1</span> 的焦点坐标是？",o:["(0, ±3)","(±3, 0)","(±4, 0)","(0, ±4)"],ans:0,why:"25 > 16，a² = 25 在 y² 下面，所以焦点在 y 轴。c² = 25 − 16 = 9，c = 3，焦点是 (0, ±3)。记住：大分母在哪，焦点就在哪条轴。"},
+    {q:"在椭圆中，<span class='math'>a²</span>、<span class='math'>b²</span>、<span class='math'>c²</span> 的正确关系是？",o:["c² = a² + b²","a² = b² + c²","b² = a² + c²","a = b + c"],ans:1,why:"椭圆里 a 是长半轴，是“斜边”；a² = b² + c²，也就是 b² = a² − c²。不要和双曲线中的 c² = a² + b² 混淆。也可以画直角三角形来记：a 是斜边，b、c 是两条直角边。"}
+  ];
+  var qi=0,firstTry=true,solved=0,qAnswered=false;
+  function renderDots(){
+    var d=$("quizDots");d.innerHTML="";
+    for(var i=0;i<quiz.length;i++){var el=document.createElement("i");el.className=i<qi?"done":(i===qi?"now":"");d.appendChild(el);}
+  }
+  function renderQuestion(){
+    qAnswered=false;firstTry=true;renderDots();$("quizProgress").textContent="第 "+(qi+1)+" / "+quiz.length+" 题";
+    var q=quiz[qi];$("questionText").innerHTML=q.q;var box=$("optionBox");box.innerHTML="";
+    var keys=["A","B","C","D"];
+    q.o.forEach(function(text,idx){
+      var b=document.createElement("button");b.type="button";b.className="option";b.dataset.idx=idx;
+      b.innerHTML="<span class='key'>"+keys[idx]+"</span><span>"+text+"</span>";
+      b.addEventListener("click",function(){choose(idx,b);});box.appendChild(b);
+    });
+    var f=$("feedbackBox");f.className="feedback";f.innerHTML="";$("nextBtn").style.display="none";
+  }
+  function choose(idx,btn){
+    if(qAnswered)return;qAnswered=true;var q=quiz[qi],ok=idx===q.ans;
+    if(firstTry&&ok)solved++;
+    Array.prototype.forEach.call($("optionBox").children,function(b){
+      b.disabled=true;var i=+b.dataset.idx;
+      if(i===q.ans)b.classList.add("correct");
+      if(i===idx&&!ok)b.classList.add("wrong");
+    });
+    var f=$("feedbackBox");f.className="feedback show"+(ok?"":" wrong");
+    f.innerHTML="<b>"+(ok?"答对了。":"再看一步。")+"</b>"+q.why;
+    $("nextBtn").style.display="inline-block";
+    $("nextBtn").textContent=(qi===quiz.length-1?"看结果 →":"下一题 →");
+    renderDots();
+  }
+  function showResult(){
+    $("quizBody").style.display="none";$("quizResult").classList.add("show");
+    $("resultBadge").textContent=solved+"/"+quiz.length;
+    if(solved===quiz.length){$("resultTitle").textContent="通关成功。";$("resultText").textContent="你已经能用“和大于焦距”辨条件，用“大分母”定焦点，还能说清 a、b、c 的关系。";}
+    else if(solved>=2){$("resultTitle").textContent="只差一点点。";$("resultText").textContent="回看答错的那一题，再回到实验台拖一拖 2a 和 2c。错误现在出现，正是好时机。";}
+    else{$("resultTitle").textContent="再回实验台看看。";$("resultText").textContent="别急着背结论。把 2a、2c 调成三种关系，再观察轨迹；然后回来再测一次。";}
+  }
+  $("nextBtn").addEventListener("click",function(){
+    if(qi<quiz.length-1){qi++;renderQuestion();}else{showResult();}
+  });
+  $("againBtn").addEventListener("click",function(){
+    qi=0;solved=0;$("quizResult").classList.remove("show");$("quizBody").style.display="block";renderQuestion();
+  });
+
+  // ---------- challenge ----------
+  var challenge=[
+    {t:"① 定轴：先看焦点在哪。",h:"焦点为 (−2,0)、(2,0)，在 x 轴上，所以 c = 2，设 <span class='math'>x²/a² + y²/b² = 1（a &gt; b &gt; 0）</span>。"},
+    {t:"② 用定义求 2a。",h:"由定义，<span class='math'>2a = |PF₁| + |PF₂|</span>。<br><span class='math'>|PF₁| = √[(5/2 + 2)² + (−3/2)²] = 3√10/2</span>，<span class='math'>|PF₂| = √[(5/2 − 2)² + (−3/2)²] = √10/2</span>。<br>所以 <span class='math'>2a = 2√10</span>，<span class='math'>a = √10</span>。"},
+    {t:"③ 用 a² = b² + c² 求 b²。",h:"<span class='math'>b² = a² − c² = (√10)² − 2² = 10 − 4 = 6</span>。这一步和“勾股关系”连在一起：a 是斜边。"},
+    {t:"④ 写回方程，并检查。",h:"<span class='math'>x²/10 + y²/6 = 1</span>。<br>检查：焦点在 x 轴 → a² 在 x² 下；a² = 10 &gt; b² = 6；c² = 10 − 6 = 4，c = 2。全部吻合。"}
+  ];
+  var stepCount=0;
+  function renderChallenge(){
+    var box=$("challengeSteps");box.innerHTML="";
+    for(var i=0;i<stepCount;i++){
+      var d=document.createElement("div");d.className="cstep"+(i===challenge.length-1?" final":"");
+      d.innerHTML="<div class='n'>"+(i+1)+"</div><div><h4>"+challenge[i].t+"</h4><p>"+challenge[i].h+"</p></div>";box.appendChild(d);
+    }
+    $("nextStepBtn").disabled=stepCount>=challenge.length;
+    $("nextStepBtn").textContent=stepCount>=challenge.length?"已完成 ✓":"揭晓下一步";
+    $("hintBox").style.display=stepCount===0?"block":"none";
+  }
+  $("nextStepBtn").addEventListener("click",function(){if(stepCount<challenge.length){stepCount++;renderChallenge();}});
+  $("challengeResetBtn").addEventListener("click",function(){stepCount=0;renderChallenge();});
+  renderChallenge();
+
+  // ---------- tabs ----------
+  var tabs=document.querySelectorAll(".step[data-panel]");
+  function selectTab(name){
+    Array.prototype.forEach.call(tabs,function(t){
+      var on=t.dataset.panel===name;t.classList.toggle("active",on);t.setAttribute("aria-selected",on?"true":"false");
+      var p=$("panel-"+t.dataset.panel);p.classList.toggle("active",on);p.hidden=!on;
+    });
+    if(name==="lab"){setTimeout(draw,30);}
+    window.scrollTo({top:Math.max(0,$("panel-lab").offsetTop-95),behavior:reduceMotion?"auto":"smooth"});
+  }
+  Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){selectTab(t.dataset.panel);});});
+  document.querySelector(".stepper").addEventListener("keydown",function(ev){
+    if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;
+    var arr=Array.prototype.slice.call(tabs),i=arr.indexOf(document.activeElement);if(i<0)return;
+    i=(i+(ev.key==="ArrowRight"?1:arr.length-1))%arr.length;arr[i].focus();arr[i].click();ev.preventDefault();
+  });
+
+  // ---------- teacher dialog ----------
+  var dialog=$("teacherDialog");
+  $("teacherOpen").addEventListener("click",function(){if(dialog.showModal)dialog.showModal();else dialog.setAttribute("open","");});
+  $("teacherClose").addEventListener("click",function(){if(dialog.close)dialog.close();else dialog.removeAttribute("open");});
+  dialog.addEventListener("click",function(ev){if(ev.target===dialog&&dialog.close)dialog.close();});
+
+  renderQuestion();refresh();
+  // public hook kept intentionally small: used only for automated classroom QA
+  window.__ellipseLab={get state(){return Object.assign({},state)},kind:kind,draw:draw,selectTab:selectTab};
+})();
+</script>
+</body>
+</html>
